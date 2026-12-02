@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AC Sport Media — Fotografía de atletismo y cobertura deportiva. Galerías de velocidad, triple salto, lanzamiento de peso y competiciones.">
+  <meta name="theme-color" content="#09111e">
+  <title>AC Sport Media · Fotografía de Atletismo</title>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="assets/logo.png">
+
+  <!-- Google Fonts: Barlow Condensed (Títulos) & Barlow (Cuerpo) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;1,700;1,800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Estilos -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- ==================== HEADER FIJO ==================== -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#inicio" class="brand" aria-label="AC Sport Media - Ir al inicio">
+        <span class="brand-logo-wrap">
+          <img src="assets/logo.png" alt="Logo AC Sport Media" class="brand-logo" onerror="this.parentElement.classList.add('img-fallback')">
+          <span class="brand-logo-fallback" aria-hidden="true">AC</span>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">AC SPORT MEDIA</span>
+          <span class="brand-tagline">Fotografía de Atletismo</span>
+        </span>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="mainNav">
+        <span class="menu-bar"></span>
+        <span class="menu-bar"></span>
+        <span class="menu-bar"></span>
+      </button>
+
+      <nav class="main-nav" id="mainNav" aria-label="Navegación principal">
+        <ul class="nav-list">
+          <li><a href="#inicio" class="nav-link">Inicio</a></li>
+          <li><a href="#modalidades" class="nav-link">Modalidades</a></li>
+          <li><a href="#galerias" class="nav-link">Galerías</a></li>
+          <li><a href="#coberturas" class="nav-link">Coberturas</a></li>
+          <li><a href="#faq" class="nav-link">FAQ</a></li>
+          <li><a href="#contacto" class="nav-link nav-link--cta">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== HERO (INICIO) ==================== -->
+    <section class="hero" id="inicio">
+      <div class="hero-media" aria-hidden="true">
+        <img src="assets/banner.jpg" alt="" class="hero-img" onerror="this.parentElement.classList.add('img-fallback')">
+        <div class="hero-overlay"></div>
+        <div class="track-lines" aria-hidden="true"></div>
+      </div>
+
+      <div class="container hero-content">
+        <span class="hero-eyebrow">
+          <span class="eyebrow-dot" aria-hidden="true"></span>
+          Atletismo · Pista y Campo
+        </span>
+        <h1 class="hero-title">AC SPORT MEDIA</h1>
+        <p class="hero-subtitle">Fotografía de Atletismo y Cobertura Deportiva</p>
+        <p class="hero-lead">Capturamos cada salida, batida y lanzamiento con precisión editorial. Encuentra tus fotos por disciplina o competición.</p>
+        <div class="hero-actions">
+          <a href="#galerias" class="btn btn-primary">
+            Ver Galerías
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+          <a href="#contacto" class="btn btn-outline">Pedir mis fotos</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MODALIDADES DESTACADAS ==================== -->
+    <section class="section" id="modalidades">
+      <div class="container">
+        <header class="section-header">
+          <span class="section-kicker">Disciplinas</span>
+          <h2 class="section-title">Modalidades Destacadas</h2>
+          <p class="section-desc">Selecciona una especialidad para filtrar directamente sus galerías y álbumes disponibles.</p>
+        </header>
+
+        <div class="modalities-grid">
+          <button type="button" class="modality-card" data-modality="velocidad" aria-label="Filtrar galerías de Velocidad">
+            <div class="modality-media">
+              <img src="assets/velocidad.jpg" alt="Galería de Velocidad" loading="lazy" onerror="this.parentElement.classList.add('img-fallback')">
+              <div class="media-fallback" aria-hidden="true">
+                <span class="media-fallback-title">VELOCIDAD</span>
+                <span class="media-fallback-sub">Galería de Fotos</span>
+              </div>
+            </div>
+            <div class="modality-bar">
+              <span class="modality-label">Velocidad</span>
+              <span class="modality-action">
+                Explorar
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </span>
+            </div>
+          </button>
+
+          <button type="button" class="modality-card" data-modality="triple-salto" aria-label="Filtrar galerías de Triple Salto">
+            <div class="modality-media">
+              <img src="assets/triple-salto.jpg" alt="Galería de Triple Salto" loading="lazy" onerror="this.parentElement.classList.add('img-fallback')">
+              <div class="media-fallback" aria-hidden="true">
+                <span class="media-fallback-title">TRIPLE SALTO</span>
+                <span class="media-fallback-sub">Galería de Fotos</span>
+              </div>
+            </div>
+            <div class="modality-bar">
+              <span class="modality-label">Triple Salto</span>
+              <span class="modality-action">
+                Explorar
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </span>
+            </div>
+          </button>
+
+          <button type="button" class="modality-card" data-modality="lanzamiento-peso" aria-label="Filtrar galerías de Lanzamiento de Peso">
+            <div class="modality-media">
+              <img src="assets/lanzamiento-peso.jpg" alt="Galería de Lanzamiento de Peso" loading="lazy" onerror="this.parentElement.classList.add('img-fallback')">
+              <div class="media-fallback" aria-hidden="true">
+                <span class="media-fallback-title">LANZAMIENTO DE PESO</span>
+                <span class="media-fallback-sub">Galería de Fotos</span>
+              </div>
+            </div>
+            <div class="modality-bar">
+              <span class="modality-label">Lanzamiento de Peso</span>
+              <span class="modality-action">
+                Explorar
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </span>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== GALERÍAS ==================== -->
+    <section class="section section--textured" id="galerias">
+      <div class="section-bg" aria-hidden="true">
+        <img src="assets/fondo.jpg" alt="" loading="lazy" onerror="this.style.display='none'">
+      </div>
+
+      <div class="container">
+        <header class="section-header">
+          <span class="section-kicker">Portafolio</span>
+          <h2 class="section-title">Galerías y Álbumes</h2>
+          <p class="section-desc">Explora las fotos destacadas en pantalla completa o accede directamente a las carpetas de cada competición.</p>
+        </header>
+
+        <!-- Filtros interactivos -->
+        <div class="filter-bar" role="tablist" aria-label="Filtrar galerías">
+          <button type="button" class="filter-btn is-active" data-filter="todas" role="tab" aria-selected="true">Todas</button>
+          <button type="button" class="filter-btn" data-filter="velocidad" role="tab" aria-selected="false">Velocidad</button>
+          <button type="button" class="filter-btn" data-filter="triple-salto" role="tab" aria-selected="false">Triple Salto</button>
+          <button type="button" class="filter-btn" data-filter="lanzamiento-peso" role="tab" aria-selected="false">Lanzamiento de Peso</button>
+          <button type="button" class="filter-btn" data-filter="competicion" role="tab" aria-selected="false">Por Competición</button>
+        </div>
+
+        <!-- Contenedor dinámico renderizado desde data.js -->
+        <div id="galleryContainer" class="gallery-container" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- ==================== PRÓXIMAS COBERTURAS ==================== -->
+    <section class="section" id="coberturas">
+      <div class="container">
+        <header class="section-header">
+          <span class="section-kicker">Calendario</span>
+          <h2 class="section-title">Próximas Coberturas</h2>
+          <p class="section-desc">Competiciones confirmadas en las que estaremos a pie de pista. Si compites, avísanos desde el formulario.</p>
+        </header>
+
+        <div id="coverageList" class="coverage-grid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== PREGUNTAS FRECUENTES (FAQ) ==================== -->
+    <section class="section section--surface" id="faq">
+      <div class="container container--narrow">
+        <header class="section-header">
+          <span class="section-kicker">Información útil</span>
+          <h2 class="section-title">Preguntas Frecuentes</h2>
+          <p class="section-desc">Todo lo que necesitas saber sobre descargas, tiempos de entrega y menciones en redes.</p>
+        </header>
+
+        <div id="faqList" class="faq-list"></div>
+      </div>
+    </section>
+
+    <!-- ==================== REDES Y SOLICITUD DE FOTOS ==================== -->
+    <section class="section section--textured" id="contacto">
+      <div class="section-bg" aria-hidden="true">
+        <img src="assets/fondo.jpg" alt="" loading="lazy" onerror="this.style.display='none'">
+      </div>
+
+      <div class="container">
+        <header class="section-header">
+          <span class="section-kicker">Contacto y Redes</span>
+          <h2 class="section-title">Pide tus Fotos o Cobertura</h2>
+          <p class="section-desc">Síguenos para ver los avances tras cada jornada o envíanos tus datos para localizar tus fotos más rápido.</p>
+        </header>
+
+        <div class="contact-layout">
+          <!-- Bloque de redes -->
+          <aside class="social-panel">
+            <div class="social-panel-head">
+              <span class="badge-live"><span class="pulse-dot" aria-hidden="true"></span> Activos cada jornada</span>
+              <h3 class="panel-title">Conecta con AC Sport Media</h3>
+              <p class="panel-text">Publicamos resúmenes, avisos de nuevas galerías y mejores momentos en nuestras redes oficiales.</p>
+            </div>
+
+            <div id="socialLinks" class="social-cards"></div>
+
+            <div class="social-note">
+              <strong>Consejo rápido:</strong> Cuanto más concreto seas con tu dorsal y color de camiseta, antes encontraremos tus fotos entre miles de disparos.
+            </div>
+          </aside>
+
+          <!-- Formulario de solicitud -->
+          <div class="form-panel">
+            <h3 class="panel-title">Solicitar fotos o cobertura</h3>
+            <p class="panel-text">Completa los datos del atleta y la prueba. Te responderemos con el enlace a tu galería en cuanto esté editada.</p>
+
+            <form id="photoRequestForm" class="contact-form" method="POST" novalidate>
+              <div class="form-grid">
+                <div class="form-field">
+                  <label for="athleteName">Nombre del atleta *</label>
+                  <input type="text" id="athleteName" name="nombre_atleta" placeholder="Ej. Laura Martínez" required autocomplete="name">
+                </div>
+
+                <div class="form-field">
+                  <label for="athleteClub">Club *</label>
+                  <input type="text" id="athleteClub" name="club" placeholder="Ej. Club Atletismo Trotasierra" required>
+                </div>
+
+                <div class="form-field">
+                  <label for="competitionInfo">Competición / Fecha *</label>
+                  <input type="text" id="competitionInfo" name="competicion_fecha" placeholder="Ej. Control Federado · 14 Dic" required>
+                </div>
+
+                <div class="form-field">
+                  <label for="eventType">Prueba *</label>
+                  <select id="eventType" name="prueba" required>
+                    <option value="">Selecciona una modalidad</option>
+                    <option value="Velocidad">Velocidad</option>
+                    <option value="Triple Salto">Triple Salto</option>
+                    <option value="Lanzamiento de Peso">Lanzamiento de Peso</option>
+                    <option value="Otra">Otra prueba</option>
+                  </select>
+                </div>
+
+                <div class="form-field form-field--full">
+                  <label for="bibDetails">Número de dorsal y color de camiseta *</label>
+                  <input type="text" id="bibDetails" name="dorsal_equipacion" placeholder="Ej. Dorsal 611 · Camiseta azul y negra, manguitos blancos" required>
+                </div>
+
+                <div class="form-field form-field--full">
+                  <label for="contactChannel">Instagram o correo para enviarte el aviso (opcional)</label>
+                  <input type="text" id="contactChannel" name="contacto" placeholder="Ej. @tu_usuario o tu@correo.com">
+                </div>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary" id="submitFormBtn">
+                  Enviar solicitud
+                  <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+                </button>
+                <a id="googleFormsBtn" class="btn btn-outline is-hidden" href="#" target="_blank" rel="noopener noreferrer">Abrir en Google Forms</a>
+              </div>
+
+              <p id="formFeedback" class="form-feedback" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="#inicio" class="brand brand--small">
+          <span class="brand-logo-wrap">
+            <img src="assets/logo.png" alt="Logo AC Sport Media" class="brand-logo" onerror="this.parentElement.classList.add('img-fallback')">
+            <span class="brand-logo-fallback" aria-hidden="true">AC</span>
+          </span>
+          <span class="brand-name">AC SPORT MEDIA</span>
+        </a>
+        <p class="footer-watermark">Por favor, respeta el trabajo fotográfico y no recortes la marca de agua al compartir tus imágenes en redes.</p>
+      </div>
+
+      <nav class="footer-links" aria-label="Enlaces rápidos">
+        <a href="#inicio">Inicio</a>
+        <a href="#modalidades">Modalidades</a>
+        <a href="#galerias">Galerías</a>
+        <a href="#coberturas">Coberturas</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; <span id="currentYear">2026</span> AC Sport Media · Fotografía de Atletismo. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <!-- ==================== VISOR LIGHTBOX ==================== -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Visor de fotografía" hidden>
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Cerrar visor (Esc)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+    </button>
+
+    <button type="button" class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Foto anterior">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+    </button>
+
+    <figure class="lightbox-stage">
+      <img id="lightboxImg" src="" alt="">
+      <figcaption class="lightbox-caption">
+        <div class="lightbox-meta">
+          <span id="lightboxBadge" class="lightbox-badge"></span>
+          <h3 id="lightboxTitle" class="lightbox-title"></h3>
+          <p id="lightboxSub" class="lightbox-sub"></p>
+        </div>
+        <div class="lightbox-controls-right">
+          <span id="lightboxCounter" class="lightbox-counter"></span>
+          <a id="lightboxDriveLink" class="btn btn-primary btn-sm is-hidden" href="#" target="_blank" rel="noopener noreferrer">Abrir álbum en Drive</a>
+        </div>
+      </figcaption>
+    </figure>
+
+    <button type="button" class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Foto siguiente">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+    </button>
+  </div>
+
+  <!-- Scripts (primero datos, luego lógica) -->
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

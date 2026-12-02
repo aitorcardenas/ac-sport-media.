@@ -1,0 +1,517 @@
+/* ==========================================================================
+   AC SPORT MEDIA — Lógica de interfaz (Vanilla JS)
+   ========================================================================== */
+
+(() => {
+  "use strict";
+
+  const data = window.AC_DATA || {};
+  const config = data.config || {};
+  const galerias = Array.isArray(data.galerias) ? data.galerias : [];
+  const coberturas = Array.isArray(data.coberturas) ? data.coberturas : [];
+  const faqs = Array.isArray(data.faqs) ? data.faqs : [];
+  const redes = Array.isArray(data.redes) ? data.redes : [];
+
+  const MODALITY_LABELS = {
+    velocidad: "Velocidad",
+    "triple-salto": "Triple Salto",
+    "lanzamiento-peso": "Lanzamiento de Peso",
+    campeonato: "Campeonato"
+  };
+
+  let activeFilter = "todas";
+  let currentLightboxItems = [];
+  let currentLightboxIndex = 0;
+
+  /* -------------------- UTILIDADES -------------------- */
+  function escapeHtml(value) {
+    return String(value ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function getModalityLabel(key) {
+    return MODALITY_LABELS[key] || key;
+  }
+
+  function getAlbumPlatformLabel(url) {
+    if (/flic\.kr|flickr\.com/i.test(url)) return "Flickr";
+    return "Drive";
+  }
+
+  /* -------------------- HEADER Y MENÚ MÓVIL -------------------- */
+  function initNavigation() {
+    const header = document.getElementById("siteHeader");
+    const menuToggle = document.getElementById("menuToggle");
+    const mainNav = document.getElementById("mainNav");
+
+    const closeMenu = () => {
+      if (!menuToggle || !mainNav) return;
+      menuToggle.setAttribute("aria-expanded", "false");
+      mainNav.classList.remove("is-open");
+    };
+
+    if (menuToggle && mainNav) {
+      menuToggle.addEventListener("click", () => {
+        const expanded = menuToggle.getAttribute("aria-expanded") === "true";
+        menuToggle.setAttribute("aria-expanded", String(!expanded));
+        mainNav.classList.toggle("is-open", !expanded);
+      });
+
+      mainNav.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", closeMenu);
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") closeMenu();
+      });
+    }
+
+    if (header) {
+      const onScroll = () => {
+        header.classList.toggle("is-scrolled", window.scrollY > 24);
+      };
+      onScroll();
+      window.addEventListener("scroll", onScroll, { passive: true });
+    }
+  }
+
+  /* -------------------- TARJETAS DE MODALIDADES -------------------- */
+  function initModalityCards() {
+    const cards = document.querySelectorAll(".modality-card[data-modality]");
+    const gallerySection = document.getElementById("galerias");
+
+    cards.forEach((card) => {
+      card.addEventListener("click", () => {
+        const modality = card.getAttribute("data-modality");
+        setActiveFilter(modality);
+        if (gallerySection) {
+          gallerySection.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      });
+    });
+  }
+
+  /* -------------------- GALERÍAS Y ESTADO VACÍO -------------------- */
+  function renderEmptyState(filterKey) {
+    const instagramUrl = config.instagramUrl || "https://instagram.com/AC_SportMedia";
+    const instagramHandle = config.instagramHandle || "@AC_SportMedia";
+    const label = filterKey === "todas" || filterKey === "competicion"
+      ? "esta sección"
+      : getModalityLabel(filterKey);
+
+    return `
+      <article class="empty-state">
+        <div class="empty-media">
+          <img src="assets/proximamente.jpg" alt="Próximamente nuevas galerías" loading="lazy" onerror="this.parentElement.classList.add('img-fallback')">
+          <div class="media-fallback" aria-hidden="true">
+            <span class="media-fallback-title">PRÓXIMAMENTE</span>
+            <span class="media-fallback-sub">AC Sport Media</span>
+          </div>
+        </div>
+        <div class="empty-body">
+          <span class="badge-pulsing">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            En preparación
+          </span>
+          <h3 class="empty-title">PRÓXIMAMENTE</h3>
+          <p class="empty-text">
+            Estamos seleccionando y editando el material fotográfico de <strong>${escapeHtml(label)}</strong>.
+            Mientras tanto, síguenos en Instagram para ver los primeros avances.
+          </p>
+          <a href="${escapeHtml(instagramUrl)}" class="btn btn-primary" target="_blank" rel="noopener noreferrer">
+            Seguir a ${escapeHtml(instagramHandle)}
+          </a>
+        </div>
+      </article>
+    `;
+  }
+
+  function renderGalleryCard(item, index) {
+    const badge = getModalityLabel(item.modalidad);
+    const hasDrive = Boolean(item.driveUrl && item.driveUrl.trim());
+
+    return `
+      <article class="gallery-card">
+        <button type="button" class="gallery-thumb" data-lightbox-index="${index}" aria-label="Ampliar ${escapeHtml(item.titulo)}">
+          <img src="${escapeHtml(item.imagen)}" alt="${escapeHtml(item.titulo)}" loading="lazy" onerror="this.parentElement.classList.add('img-fallback')">
+          <div class="media-fallback" aria-hidden="true">
+            <span class="media-fallback-title">${escapeHtml(badge)}</span>
+            <span class="media-fallback-sub">AC Sport Media</span>
+          </div>
+          <span class="gallery-badge">${escapeHtml(badge)}</span>
+          <span class="gallery-zoom-hint" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6"/><path d="M8 11h6"/></svg>
+          </span>
+        </button>
+
+        <div class="gallery-body">
+          <span class="gallery-meta">${escapeHtml(item.competicion)} · ${escapeHtml(item.fecha)}</span>
+          <h3 class="gallery-title">${escapeHtml(item.titulo)}</h3>
+          <p class="gallery-desc">${escapeHtml(item.descripcion)}</p>
+          <div class="gallery-footer">
+            <button type="button" class="gallery-link" data-lightbox-index="${index}">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></svg>
+              Ver en grande
+            </button>
+            ${hasDrive ? `
+              <a class="gallery-link" href="${escapeHtml(item.driveUrl)}" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                Álbum ${getAlbumPlatformLabel(item.driveUrl)}
+              </a>
+            ` : ""}
+          </div>
+        </div>
+      </article>
+    `;
+  }
+
+  function renderGallery() {
+    const container = document.getElementById("galleryContainer");
+    if (!container) return;
+
+    const filtered = activeFilter === "todas" || activeFilter === "competicion"
+      ? galerias
+      : galerias.filter((item) => item.modalidad === activeFilter);
+
+    currentLightboxItems = filtered;
+
+    if (filtered.length === 0) {
+      container.innerHTML = renderEmptyState(activeFilter);
+      return;
+    }
+
+    if (activeFilter === "competicion") {
+      const groups = new Map();
+      filtered.forEach((item, globalIdx) => {
+        const key = item.competicion || "Otras Competiciones";
+        if (!groups.has(key)) {
+          groups.set(key, { fecha: item.fecha || "", entries: [] });
+        }
+        groups.get(key).entries.push({ item, globalIdx });
+      });
+
+      let html = "";
+      groups.forEach((group, compName) => {
+        html += `
+          <div class="competition-group">
+            <div class="competition-group-header">
+              <h3 class="competition-group-title">${escapeHtml(compName)}</h3>
+              <span class="competition-group-date">${escapeHtml(group.fecha)}</span>
+            </div>
+            <div class="gallery-grid">
+              ${group.entries.map(({ item, globalIdx }) => renderGalleryCard(item, globalIdx)).join("")}
+            </div>
+          </div>
+        `;
+      });
+      container.innerHTML = html;
+    } else {
+      container.innerHTML = `
+        <div class="gallery-grid">
+          ${filtered.map((item, idx) => renderGalleryCard(item, idx)).join("")}
+        </div>
+      `;
+    }
+
+    container.querySelectorAll("[data-lightbox-index]").forEach((trigger) => {
+      trigger.addEventListener("click", () => {
+        const idx = Number(trigger.getAttribute("data-lightbox-index"));
+        openLightbox(idx);
+      });
+    });
+  }
+
+  function setActiveFilter(filterKey) {
+    activeFilter = filterKey;
+    document.querySelectorAll(".filter-btn[data-filter]").forEach((btn) => {
+      const isMatch = btn.getAttribute("data-filter") === filterKey;
+      btn.classList.toggle("is-active", isMatch);
+      btn.setAttribute("aria-selected", String(isMatch));
+    });
+    renderGallery();
+  }
+
+  function initFilters() {
+    document.querySelectorAll(".filter-btn[data-filter]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        setActiveFilter(btn.getAttribute("data-filter"));
+      });
+    });
+    renderGallery();
+  }
+
+  /* -------------------- VISOR LIGHTBOX -------------------- */
+  function openLightbox(index) {
+    const lightbox = document.getElementById("lightbox");
+    if (!lightbox || currentLightboxItems.length === 0) return;
+
+    currentLightboxIndex = (index + currentLightboxItems.length) % currentLightboxItems.length;
+    updateLightboxContent();
+    lightbox.hidden = false;
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeLightbox() {
+    const lightbox = document.getElementById("lightbox");
+    if (!lightbox || lightbox.hidden) return;
+
+    lightbox.hidden = true;
+    document.body.style.overflow = "";
+  }
+
+  function stepLightbox(delta) {
+    if (currentLightboxItems.length === 0) return;
+    currentLightboxIndex = (currentLightboxIndex + delta + currentLightboxItems.length) % currentLightboxItems.length;
+    updateLightboxContent();
+  }
+
+  function updateLightboxContent() {
+    const item = currentLightboxItems[currentLightboxIndex];
+    if (!item) return;
+
+    const img = document.getElementById("lightboxImg");
+    const badge = document.getElementById("lightboxBadge");
+    const title = document.getElementById("lightboxTitle");
+    const sub = document.getElementById("lightboxSub");
+    const counter = document.getElementById("lightboxCounter");
+    const driveLink = document.getElementById("lightboxDriveLink");
+    const prevBtn = document.getElementById("lightboxPrev");
+    const nextBtn = document.getElementById("lightboxNext");
+
+    img.src = item.imagen;
+    img.alt = item.titulo;
+    badge.textContent = `${getModalityLabel(item.modalidad)} · ${item.fecha}`;
+    title.textContent = item.titulo;
+    sub.textContent = `${item.competicion} — ${item.descripcion}`;
+    counter.textContent = `${currentLightboxIndex + 1} / ${currentLightboxItems.length}`;
+
+    if (item.driveUrl && item.driveUrl.trim()) {
+      driveLink.href = item.driveUrl;
+      driveLink.textContent = `Abrir álbum en ${getAlbumPlatformLabel(item.driveUrl)}`;
+      driveLink.classList.remove("is-hidden");
+    } else {
+      driveLink.classList.add("is-hidden");
+    }
+
+    const showArrows = currentLightboxItems.length > 1;
+    prevBtn.classList.toggle("is-hidden", !showArrows);
+    nextBtn.classList.toggle("is-hidden", !showArrows);
+  }
+
+  function initLightbox() {
+    const lightbox = document.getElementById("lightbox");
+    const closeBtn = document.getElementById("lightboxClose");
+    const prevBtn = document.getElementById("lightboxPrev");
+    const nextBtn = document.getElementById("lightboxNext");
+
+    if (!lightbox) return;
+
+    closeBtn.addEventListener("click", closeLightbox);
+    prevBtn.addEventListener("click", () => stepLightbox(-1));
+    nextBtn.addEventListener("click", () => stepLightbox(1));
+
+    lightbox.addEventListener("click", (event) => {
+      if (event.target === lightbox) closeLightbox();
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (lightbox.hidden) return;
+      if (event.key === "Escape") closeLightbox();
+      if (event.key === "ArrowLeft") stepLightbox(-1);
+      if (event.key === "ArrowRight") stepLightbox(1);
+    });
+  }
+
+  /* -------------------- PRÓXIMAS COBERTURAS -------------------- */
+  function renderCoverages() {
+    const list = document.getElementById("coverageList");
+    if (!list) return;
+
+    if (coberturas.length === 0) {
+      list.innerHTML = `<p class="section-desc">Próximamente anunciaremos nuevas fechas de cobertura.</p>`;
+      return;
+    }
+
+    list.innerHTML = coberturas.map((item) => {
+      const tags = Array.isArray(item.pruebas)
+        ? item.pruebas.map((p) => `<span class="coverage-tag">${escapeHtml(p)}</span>`).join("")
+        : "";
+
+      return `
+        <article class="coverage-card">
+          <div class="coverage-top">
+            <span class="coverage-date">${escapeHtml(item.fecha)}</span>
+            <span class="coverage-status">${escapeHtml(item.estado || "Próximamente")}</span>
+          </div>
+          <h3 class="coverage-title">${escapeHtml(item.competicion)}</h3>
+          <p class="coverage-place">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            ${escapeHtml(item.lugar)}
+          </p>
+          <div class="coverage-tags">${tags}</div>
+        </article>
+      `;
+    }).join("");
+  }
+
+  /* -------------------- FAQ (ACORDEÓN) -------------------- */
+  function renderFaq() {
+    const list = document.getElementById("faqList");
+    if (!list) return;
+
+    list.innerHTML = faqs.map((item, idx) => `
+      <article class="faq-item${idx === 0 ? " is-open" : ""}">
+        <button type="button" class="faq-trigger" aria-expanded="${idx === 0 ? "true" : "false"}">
+          <span>${escapeHtml(item.pregunta)}</span>
+          <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="faq-panel">
+          <div class="faq-panel-inner">
+            <p class="faq-answer">${escapeHtml(item.respuesta)}</p>
+          </div>
+        </div>
+      </article>
+    `).join("");
+
+    list.querySelectorAll(".faq-trigger").forEach((trigger) => {
+      trigger.addEventListener("click", () => {
+        const item = trigger.closest(".faq-item");
+        const isOpen = item.classList.contains("is-open");
+
+        list.querySelectorAll(".faq-item").forEach((other) => {
+          other.classList.remove("is-open");
+          other.querySelector(".faq-trigger").setAttribute("aria-expanded", "false");
+        });
+
+        if (!isOpen) {
+          item.classList.add("is-open");
+          trigger.setAttribute("aria-expanded", "true");
+        }
+      });
+    });
+  }
+
+  /* -------------------- REDES Y FORMULARIO -------------------- */
+  function getSocialIcon(tipo) {
+    if (tipo === "instagram") {
+      return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>`;
+    }
+    if (tipo === "email") {
+      return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>`;
+    }
+    return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>`;
+  }
+
+  function renderSocials() {
+    const container = document.getElementById("socialLinks");
+    if (!container) return;
+
+    container.innerHTML = redes.map((red) => {
+      const isExternal = /^https?:\/\//i.test(red.url);
+      return `
+        <a href="${escapeHtml(red.url)}"
+           class="social-card${red.destacada ? " social-card--primary" : ""}"
+           ${isExternal ? 'target="_blank" rel="noopener noreferrer"' : ""}>
+          <span class="social-card-left">
+            <span class="social-icon-box">${getSocialIcon(red.tipo)}</span>
+            <span>
+              <span class="social-label">${escapeHtml(red.nombre)}</span>
+              <span class="social-handle">${escapeHtml(red.usuario)}</span>
+            </span>
+          </span>
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
+      `;
+    }).join("");
+  }
+
+  function initContactForm() {
+    const form = document.getElementById("photoRequestForm");
+    const feedback = document.getElementById("formFeedback");
+    const submitBtn = document.getElementById("submitFormBtn");
+    const googleFormsBtn = document.getElementById("googleFormsBtn");
+
+    if (googleFormsBtn && config.googleFormsUrl && config.googleFormsUrl.trim()) {
+      googleFormsBtn.href = config.googleFormsUrl;
+      googleFormsBtn.classList.remove("is-hidden");
+    }
+
+    if (!form) return;
+
+    if (config.formspreeEndpoint && config.formspreeEndpoint.trim()) {
+      form.action = config.formspreeEndpoint.trim();
+    }
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      feedback.className = "form-feedback";
+      feedback.textContent = "";
+
+      if (!form.checkValidity()) {
+        feedback.classList.add("is-error");
+        feedback.textContent = "Por favor, completa todos los campos obligatorios marcados con *.";
+        const firstInvalid = form.querySelector(":invalid");
+        if (firstInvalid) firstInvalid.focus();
+        return;
+      }
+
+      const endpoint = (config.formspreeEndpoint || "").trim();
+
+      if (!endpoint) {
+        feedback.classList.add("is-info");
+        feedback.textContent = "Formulario listo. Conecta tu enlace gratuito de Formspree en data.js (formspreeEndpoint) para recibir solicitudes directamente en tu correo.";
+        return;
+      }
+
+      submitBtn.disabled = true;
+      feedback.classList.add("is-info");
+      feedback.textContent = "Enviando solicitud...";
+
+      try {
+        const response = await fetch(endpoint, {
+          method: "POST",
+          body: new FormData(form),
+          headers: { Accept: "application/json" }
+        });
+
+        if (response.ok) {
+          form.reset();
+          feedback.className = "form-feedback is-success";
+          feedback.textContent = "¡Solicitud enviada! Te avisaremos en cuanto publiquemos tus fotos.";
+        } else {
+          throw new Error("Error en el envío");
+        }
+      } catch {
+        feedback.className = "form-feedback is-error";
+        feedback.textContent = "No se pudo enviar ahora mismo. Escríbenos por Instagram a " + (config.instagramHandle || "@AC_SportMedia") + ".";
+      } finally {
+        submitBtn.disabled = false;
+      }
+    });
+  }
+
+  /* -------------------- INICIALIZACIÓN -------------------- */
+  function init() {
+    const yearEl = document.getElementById("currentYear");
+    if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+    initNavigation();
+    initModalityCards();
+    initFilters();
+    initLightbox();
+    renderCoverages();
+    renderFaq();
+    renderSocials();
+    initContactForm();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
