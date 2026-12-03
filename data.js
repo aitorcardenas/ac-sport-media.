@@ -13,8 +13,8 @@ window.AC_DATA = {
      1. CONFIGURACIÓN GENERAL, REDES Y FORMULARIO
      ------------------------------------------------------------------------ */
   config: {
-    instagramUrl: "https://instagram.com/AC_SportMedia",
-    instagramHandle: "@AC_SportMedia",
+    instagramUrl: "https://www.instagram.com/ac_sportmedia/",
+    instagramHandle: "@ac_sportmedia",
     contactEmail: "aitorsportmedia@gmail.com",
 
     // Opcional: si prefieres usar Formspree, pega aquí tu endpoint (ej: "https://formspree.io/f/tuCodigo").
@@ -29,8 +29,8 @@ window.AC_DATA = {
   redes: [
     {
       nombre: "Instagram",
-      usuario: "@AC_SportMedia",
-      url: "https://instagram.com/AC_SportMedia",
+      usuario: "@ac_sportmedia",
+      url: "https://www.instagram.com/ac_sportmedia/",
       tipo: "instagram",
       destacada: true
     },

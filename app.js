@@ -97,8 +97,8 @@
 
   /* -------------------- GALERÍAS Y ESTADO VACÍO -------------------- */
   function renderEmptyState(filterKey) {
-    const instagramUrl = config.instagramUrl || "https://instagram.com/AC_SportMedia";
-    const instagramHandle = config.instagramHandle || "@AC_SportMedia";
+    const instagramUrl = config.instagramUrl || "https://www.instagram.com/ac_sportmedia/";
+    const instagramHandle = config.instagramHandle || "@ac_sportmedia";
     const label = filterKey === "todas" || filterKey === "competicion"
       ? "esta sección"
       : getModalityLabel(filterKey);
