@@ -35,8 +35,8 @@ window.AC_DATA = {
     },
     {
       nombre: "Correo electrónico",
-      usuario: "contacto@acsportmedia.es", // Cambia por tu correo real
-      url: "mailto:contacto@acsportmedia.es",
+      usuario: "aitorsportmedia@gmail.com",
+      url: "mailto:aitorsportmedia@gmail.com",
       tipo: "email",
       destacada: false
     }

@@ -1234,6 +1234,18 @@ select:focus-visible {
   box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.16);
 }
 
+.form-field select optgroup {
+  background: #0b1424;
+  color: var(--accent-bright);
+  font-weight: 700;
+}
+
+.form-field select option {
+  background: #0b1424;
+  color: var(--text-main);
+  font-weight: 400;
+}
+
 .form-actions {
   margin-top: 1.35rem;
   display: flex;
