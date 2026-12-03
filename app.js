@@ -459,12 +459,14 @@
         return;
       }
 
-      const endpoint = (config.formspreeEndpoint || "").trim();
+      const customEndpoint = (config.formspreeEndpoint || "").trim();
+      const targetEmail = (config.contactEmail || "aitorsportmedia@gmail.com").trim();
+      const endpoint = customEndpoint || `https://formsubmit.co/ajax/${encodeURIComponent(targetEmail)}`;
 
-      if (!endpoint) {
-        feedback.classList.add("is-info");
-        feedback.textContent = "Formulario listo. Conecta tu enlace gratuito de Formspree en data.js (formspreeEndpoint) para recibir solicitudes directamente en tu correo.";
-        return;
+      const formData = new FormData(form);
+      if (!customEndpoint) {
+        formData.append("_subject", "Nueva solicitud de fotos - AC Sport Media");
+        formData.append("_template", "table");
       }
 
       submitBtn.disabled = true;
@@ -474,11 +476,12 @@
       try {
         const response = await fetch(endpoint, {
           method: "POST",
-          body: new FormData(form),
+          body: formData,
           headers: { Accept: "application/json" }
         });
 
-        if (response.ok) {
+        const result = await response.json().catch(() => ({}));
+        if (response.ok && result.success !== "false") {
           form.reset();
           feedback.className = "form-feedback is-success";
           feedback.textContent = "¡Solicitud enviada! Te avisaremos en cuanto publiquemos tus fotos.";

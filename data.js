@@ -15,9 +15,10 @@ window.AC_DATA = {
   config: {
     instagramUrl: "https://instagram.com/AC_SportMedia",
     instagramHandle: "@AC_SportMedia",
+    contactEmail: "aitorsportmedia@gmail.com",
 
-    // Pega aquí tu endpoint gratuito de Formspree (ej: "https://formspree.io/f/tuCodigo")
-    // Si lo dejas vacío, el formulario mostrará un aviso listo para copiar o abrir Instagram.
+    // Opcional: si prefieres usar Formspree, pega aquí tu endpoint (ej: "https://formspree.io/f/tuCodigo").
+    // Si lo dejas vacío, las solicitudes se enviarán directamente a contactEmail mediante FormSubmit.
     formspreeEndpoint: "",
 
     // Opcional: si prefieres usar Google Forms, pega aquí el enlace y aparecerá el botón.
