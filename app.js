@@ -224,7 +224,9 @@
         const apiKey = data.config && data.config.googleDriveApiKey ? data.config.googleDriveApiKey.trim() : "";
         const folderId = item ? extractDriveFolderId(item.driveUrl) : "";
 
-        if (apiKey && folderId) {
+        if (item && Array.isArray(item.fotos) && item.fotos.length > 0) {
+          openLocalAlbumModal(item);
+        } else if (apiKey && folderId) {
           openDriveAlbumModal(item, folderId, apiKey);
         } else {
           currentLightboxItems = filtered;
@@ -251,6 +253,68 @@
       });
     });
     renderGallery();
+  }
+
+  function renderAlbumGrid(body, albumItems) {
+    body.innerHTML = `
+      <div class="album-photo-grid">
+        ${albumItems.map((photo, i) => `
+          <article class="album-photo-card">
+            <button type="button" class="album-photo-thumb" data-album-photo-index="${i}" aria-label="Ampliar ${escapeHtml(photo.titulo)}">
+              <img src="${escapeHtml(photo.thumb || photo.imagen)}" alt="${escapeHtml(photo.titulo)}" loading="lazy">
+            </button>
+            <div class="album-photo-footer">
+              <span class="album-photo-name" title="${escapeHtml(photo.titulo)}">${escapeHtml(photo.titulo)}</span>
+              <a class="album-photo-dl" href="${escapeHtml(photo.downloadUrl || photo.imagen)}" ${photo.downloadUrl ? 'target="_blank"' : ''} rel="noopener noreferrer" download>Descargar</a>
+            </div>
+          </article>
+        `).join("")}
+      </div>
+    `;
+
+    body.querySelectorAll("[data-album-photo-index]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const photoIdx = Number(btn.getAttribute("data-album-photo-index"));
+        currentLightboxItems = albumItems;
+        openLightbox(photoIdx);
+      });
+    });
+  }
+
+  function openLocalAlbumModal(item) {
+    const modal = document.getElementById("albumModal");
+    const badge = document.getElementById("albumModalBadge");
+    const title = document.getElementById("albumModalTitle");
+    const driveLink = document.getElementById("albumModalDriveLink");
+    const body = document.getElementById("albumModalBody");
+    if (!modal || !body) return;
+
+    badge.textContent = `${getModalityLabel(item.modalidad)} · ${item.fecha}`;
+    title.textContent = item.titulo;
+    if (item.driveUrl) {
+      driveLink.href = item.driveUrl;
+      driveLink.classList.remove("is-hidden");
+    } else {
+      driveLink.classList.add("is-hidden");
+    }
+
+    const albumItems = item.fotos.map((src) => {
+      const fileName = src.split("/").pop() || "foto";
+      return {
+        titulo: fileName.replace(/\.[^.]+$/, ""),
+        modalidad: item.modalidad,
+        fecha: item.fecha,
+        competicion: item.competicion,
+        descripcion: item.titulo,
+        imagen: src,
+        thumb: src,
+        driveUrl: item.driveUrl
+      };
+    });
+
+    renderAlbumGrid(body, albumItems);
+    modal.hidden = false;
+    document.body.style.overflow = "hidden";
   }
 
   /* -------------------- ÁLBUM GOOGLE DRIVE -------------------- */
