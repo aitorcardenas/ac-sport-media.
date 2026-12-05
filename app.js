@@ -220,7 +220,16 @@
     container.querySelectorAll("[data-lightbox-index]").forEach((trigger) => {
       trigger.addEventListener("click", () => {
         const idx = Number(trigger.getAttribute("data-lightbox-index"));
-        openLightbox(idx);
+        const item = filtered[idx];
+        const apiKey = data.config && data.config.googleDriveApiKey ? data.config.googleDriveApiKey.trim() : "";
+        const folderId = item ? extractDriveFolderId(item.driveUrl) : "";
+
+        if (apiKey && folderId) {
+          openDriveAlbumModal(item, folderId, apiKey);
+        } else {
+          currentLightboxItems = filtered;
+          openLightbox(idx);
+        }
       });
     });
   }
@@ -242,6 +251,121 @@
       });
     });
     renderGallery();
+  }
+
+  /* -------------------- ÁLBUM GOOGLE DRIVE -------------------- */
+  const driveAlbumCache = new Map();
+
+  function extractDriveFolderId(url) {
+    if (!url || typeof url !== "string") return "";
+    const match = url.match(/drive\.google\.com\/drive\/(?:u\/\d+\/)?folders\/([a-zA-Z0-9_-]+)/i);
+    return match ? match[1] : "";
+  }
+
+  async function fetchDriveFolderImages(folderId, apiKey) {
+    if (driveAlbumCache.has(folderId)) {
+      return driveAlbumCache.get(folderId);
+    }
+
+    const q = `'${folderId}' in parents and mimeType contains 'image/' and trashed = false`;
+    const endpoint = `https://www.googleapis.com/drive/v3/files?q=${encodeURIComponent(q)}&fields=files(id,name,thumbnailLink)&pageSize=100&orderBy=name&key=${encodeURIComponent(apiKey)}`;
+
+    const res = await fetch(endpoint);
+    if (!res.ok) {
+      throw new Error(`Error al cargar el álbum (${res.status})`);
+    }
+    const json = await res.json();
+    const files = Array.isArray(json.files) ? json.files : [];
+    driveAlbumCache.set(folderId, files);
+    return files;
+  }
+
+  async function openDriveAlbumModal(item, folderId, apiKey) {
+    const modal = document.getElementById("albumModal");
+    const badge = document.getElementById("albumModalBadge");
+    const title = document.getElementById("albumModalTitle");
+    const driveLink = document.getElementById("albumModalDriveLink");
+    const body = document.getElementById("albumModalBody");
+    if (!modal || !body) return;
+
+    badge.textContent = `${getModalityLabel(item.modalidad)} · ${item.fecha}`;
+    title.textContent = item.titulo;
+    if (item.driveUrl) {
+      driveLink.href = item.driveUrl;
+      driveLink.classList.remove("is-hidden");
+    } else {
+      driveLink.classList.add("is-hidden");
+    }
+
+    body.innerHTML = `<p class="album-status">Cargando fotos del álbum...</p>`;
+    modal.hidden = false;
+    document.body.style.overflow = "hidden";
+
+    try {
+      const files = await fetchDriveFolderImages(folderId, apiKey);
+      if (files.length === 0) {
+        body.innerHTML = `<p class="album-status">No se encontraron imágenes en esta carpeta de Google Drive.</p>`;
+        return;
+      }
+
+      const albumItems = files.map((file) => ({
+        titulo: file.name.replace(/\.[^.]+$/, ""),
+        modalidad: item.modalidad,
+        fecha: item.fecha,
+        competicion: item.competicion,
+        descripcion: item.titulo,
+        imagen: `https://lh3.googleusercontent.com/d/${file.id}=w1600`,
+        thumb: `https://lh3.googleusercontent.com/d/${file.id}=w500`,
+        downloadUrl: `https://drive.google.com/uc?export=download&id=${file.id}`,
+        driveUrl: item.driveUrl
+      }));
+
+      body.innerHTML = `
+        <div class="album-photo-grid">
+          ${albumItems.map((photo, i) => `
+            <article class="album-photo-card">
+              <button type="button" class="album-photo-thumb" data-album-photo-index="${i}" aria-label="Ampliar ${escapeHtml(photo.titulo)}">
+                <img src="${escapeHtml(photo.thumb)}" alt="${escapeHtml(photo.titulo)}" loading="lazy">
+              </button>
+              <div class="album-photo-footer">
+                <span class="album-photo-name" title="${escapeHtml(photo.titulo)}">${escapeHtml(photo.titulo)}</span>
+                <a class="album-photo-dl" href="${escapeHtml(photo.downloadUrl)}" target="_blank" rel="noopener noreferrer" download>Descargar</a>
+              </div>
+            </article>
+          `).join("")}
+        </div>
+      `;
+
+      body.querySelectorAll("[data-album-photo-index]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const photoIdx = Number(btn.getAttribute("data-album-photo-index"));
+          currentLightboxItems = albumItems;
+          openLightbox(photoIdx);
+        });
+      });
+    } catch (err) {
+      body.innerHTML = `<p class="album-status">No se pudieron cargar las fotos directamente (${escapeHtml(err.message)}). Puedes abrir el álbum en Drive desde el botón superior.</p>`;
+    }
+  }
+
+  function closeAlbumModal() {
+    const modal = document.getElementById("albumModal");
+    if (!modal || modal.hidden) return;
+    modal.hidden = true;
+    const lightbox = document.getElementById("lightbox");
+    if (!lightbox || lightbox.hidden) {
+      document.body.style.overflow = "";
+    }
+  }
+
+  function initAlbumModal() {
+    const closeBtn = document.getElementById("albumModalClose");
+    const backdrop = document.getElementById("albumModalBackdrop");
+    if (closeBtn) closeBtn.addEventListener("click", closeAlbumModal);
+    if (backdrop) backdrop.addEventListener("click", closeAlbumModal);
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeAlbumModal();
+    });
   }
 
   /* -------------------- VISOR LIGHTBOX -------------------- */
@@ -278,6 +402,7 @@
     const title = document.getElementById("lightboxTitle");
     const sub = document.getElementById("lightboxSub");
     const counter = document.getElementById("lightboxCounter");
+    const downloadBtn = document.getElementById("lightboxDownloadBtn");
     const driveLink = document.getElementById("lightboxDriveLink");
     const prevBtn = document.getElementById("lightboxPrev");
     const nextBtn = document.getElementById("lightboxNext");
@@ -288,6 +413,19 @@
     title.textContent = item.titulo;
     sub.textContent = `${item.competicion} — ${item.descripcion}`;
     counter.textContent = `${currentLightboxIndex + 1} / ${currentLightboxItems.length}`;
+
+    const dlUrl = item.downloadUrl || item.imagen;
+    if (downloadBtn && dlUrl) {
+      downloadBtn.href = dlUrl;
+      if (item.downloadUrl) {
+        downloadBtn.setAttribute("target", "_blank");
+      } else {
+        downloadBtn.removeAttribute("target");
+      }
+      downloadBtn.classList.remove("is-hidden");
+    } else if (downloadBtn) {
+      downloadBtn.classList.add("is-hidden");
+    }
 
     if (item.driveUrl && item.driveUrl.trim()) {
       driveLink.href = item.driveUrl;
@@ -505,6 +643,7 @@
     initNavigation();
     initModalityCards();
     initFilters();
+    initAlbumModal();
     initLightbox();
     renderCoverages();
     renderFaq();

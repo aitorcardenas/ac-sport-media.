@@ -365,6 +365,26 @@
     </div>
   </footer>
 
+  <!-- ==================== MODAL DE ÁLBUM (GOOGLE DRIVE) ==================== -->
+  <div class="album-modal" id="albumModal" role="dialog" aria-modal="true" aria-labelledby="albumModalTitle" hidden>
+    <div class="album-modal-backdrop" id="albumModalBackdrop"></div>
+    <div class="album-modal-panel">
+      <header class="album-modal-header">
+        <div>
+          <span class="album-modal-badge" id="albumModalBadge"></span>
+          <h2 class="album-modal-title" id="albumModalTitle"></h2>
+        </div>
+        <div class="album-modal-actions">
+          <a id="albumModalDriveLink" class="btn btn-secondary btn-sm is-hidden" href="#" target="_blank" rel="noopener noreferrer">Abrir en Drive</a>
+          <button type="button" class="album-modal-close" id="albumModalClose" aria-label="Cerrar álbum">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          </button>
+        </div>
+      </header>
+      <div class="album-modal-body" id="albumModalBody"></div>
+    </div>
+  </div>
+
   <!-- ==================== VISOR LIGHTBOX ==================== -->
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Visor de fotografía" hidden>
     <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Cerrar visor (Esc)">
@@ -385,7 +405,8 @@
         </div>
         <div class="lightbox-controls-right">
           <span id="lightboxCounter" class="lightbox-counter"></span>
-          <a id="lightboxDriveLink" class="btn btn-primary btn-sm is-hidden" href="#" target="_blank" rel="noopener noreferrer">Abrir álbum en Drive</a>
+          <a id="lightboxDownloadBtn" class="btn btn-primary btn-sm is-hidden" href="#" download rel="noopener noreferrer">Descargar foto</a>
+          <a id="lightboxDriveLink" class="btn btn-secondary btn-sm is-hidden" href="#" target="_blank" rel="noopener noreferrer">Abrir álbum en Drive</a>
         </div>
       </figcaption>
     </figure>
