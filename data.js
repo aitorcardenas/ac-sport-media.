@@ -22,7 +22,11 @@ window.AC_DATA = {
     formspreeEndpoint: "",
 
     // Opcional: si prefieres usar Google Forms, pega aquí el enlace y aparecerá el botón.
-    googleFormsUrl: ""
+    googleFormsUrl: "",
+
+    // API Key gratuita de Google Drive para mostrar y descargar fotos directamente en la web.
+    // Cómo obtenerla gratis: Google Cloud Console -> Habilitar "Google Drive API" -> Credenciales -> Crear clave de API.
+    googleDriveApiKey: "AIzaSyD16EyD25eoe6K9JEXfnnKCHGHMmuKqRO4"
   },
 
   // Lista de redes y canales de contacto (añade o quita bloques libremente)
