@@ -136,34 +136,27 @@
 
     return `
       <article class="gallery-card">
-        <button type="button" class="gallery-thumb" data-lightbox-index="${index}" aria-label="Ampliar ${escapeHtml(item.titulo)}">
+        <div class="gallery-thumb">
           <img src="${escapeHtml(item.imagen)}" alt="${escapeHtml(item.titulo)}" loading="lazy" onerror="this.parentElement.classList.add('img-fallback')">
           <div class="media-fallback" aria-hidden="true">
             <span class="media-fallback-title">${escapeHtml(badge)}</span>
             <span class="media-fallback-sub">AC Sport Media</span>
           </div>
           <span class="gallery-badge">${escapeHtml(badge)}</span>
-          <span class="gallery-zoom-hint" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6"/><path d="M8 11h6"/></svg>
-          </span>
-        </button>
+        </div>
 
         <div class="gallery-body">
           <span class="gallery-meta">${escapeHtml(item.competicion)} · ${escapeHtml(item.fecha)}</span>
           <h3 class="gallery-title">${escapeHtml(item.titulo)}</h3>
           <p class="gallery-desc">${escapeHtml(item.descripcion)}</p>
-          <div class="gallery-footer">
-            <button type="button" class="gallery-link" data-lightbox-index="${index}">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></svg>
-              Ver en grande
-            </button>
-            ${hasDrive ? `
+          ${hasDrive ? `
+            <div class="gallery-footer">
               <a class="gallery-link" href="${escapeHtml(item.driveUrl)}" target="_blank" rel="noopener noreferrer">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
                 Álbum ${getAlbumPlatformLabel(item.driveUrl)}
               </a>
-            ` : ""}
-          </div>
+            </div>
+          ` : ""}
         </div>
       </article>
     `;
