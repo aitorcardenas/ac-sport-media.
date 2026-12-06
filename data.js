@@ -582,14 +582,14 @@ window.AC_DATA = {
      3. PRÓXIMAS COBERTURAS (CALENDARIO)
      ------------------------------------------------------------------------ */
   coberturas: [
-    // Ejemplo para añadir una cobertura cuando la tengas confirmada:
-    // {
-    //   fecha: "13 Dic 2026",
-    //   competicion: "Control Provincial de Pista Cubierta",
-    //   lugar: "Pista Cubierta de Antequera",
-    //   pruebas: ["Velocidad", "Triple Salto", "Lanzamiento de Peso"],
-    //   estado: "Próximamente"
-    // }
+    {
+      fecha: "Por confirmar",
+      competicion: "Campeonato de Andalucía por equipos absoluto short track",
+      lugar: "Por confirmar",
+      pruebas: ["Short Track", "Equipos Absoluto"],
+      estado: "Por confirmar",
+      imagen: "assets/campeonato-andaluz.jpg"
+    }
   ],
 
   /* ------------------------------------------------------------------------

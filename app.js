@@ -536,8 +536,13 @@
         ? item.pruebas.map((p) => `<span class="coverage-tag">${escapeHtml(p)}</span>`).join("")
         : "";
 
+      const thumbHtml = item.imagen
+        ? `<div class="coverage-thumb"><img src="${escapeHtml(item.imagen)}" alt="${escapeHtml(item.competicion)}" loading="lazy" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;margin-bottom:14px;"></div>`
+        : "";
+
       return `
         <article class="coverage-card">
+          ${thumbHtml}
           <div class="coverage-top">
             <span class="coverage-date">${escapeHtml(item.fecha)}</span>
             <span class="coverage-status">${escapeHtml(item.estado || "Próximamente")}</span>
