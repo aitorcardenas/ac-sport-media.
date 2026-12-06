@@ -79,7 +79,7 @@ window.AC_DATA = {
       modalidad: "campeonato",
       competicion: "Campeonato Sub-18 Nerja",
       fecha: "Nerja",
-      imagen: "assets/Sub18 Nerja/DSC_0380.JPG",
+      imagen: "assets/sub18-nerja.jpg",
       descripcion: "Galería completa del Campeonato Sub-18 en Nerja. Haz clic para ver y descargar tus fotos.",
       fotos: [
         "assets/Sub18 Nerja/CSC_0025.JPG",
