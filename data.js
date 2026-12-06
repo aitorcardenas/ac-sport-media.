@@ -75,9 +75,9 @@ window.AC_DATA = {
   galerias: [
     {
       id: "sub18-nerja",
-      titulo: "Campeonato Sub-18 Nerja",
+      titulo: "Campeonato de Andalucía Individual sub-18 aire libre",
       modalidad: "campeonato",
-      competicion: "Campeonato Sub-18 Nerja",
+      competicion: "Campeonato de Andalucía Individual sub-18 aire libre",
       fecha: "Nerja",
       imagen: "assets/sub18-nerja.jpg",
       descripcion: "Galería completa del Campeonato Sub-18 en Nerja. Haz clic para ver y descargar tus fotos.",
