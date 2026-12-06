@@ -80,6 +80,7 @@ window.AC_DATA = {
       competicion: "Campeonato de Andalucía Individual sub-18 aire libre",
       fecha: "Nerja",
       imagen: "assets/sub18-nerja.jpg",
+      driveUrl: "https://flic.kr/s/aHBqjCXhvY",
       descripcion: "Galería completa del Campeonato Sub-18 en Nerja. Haz clic para ver y descargar tus fotos.",
       fotos: [
         "assets/Sub18 Nerja/CSC_0025.JPG",
