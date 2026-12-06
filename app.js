@@ -136,7 +136,7 @@
 
     return `
       <article class="gallery-card">
-        <div class="gallery-thumb">
+        <div class="gallery-thumb" data-lightbox-index="${index}" style="cursor: pointer;">
           <img src="${escapeHtml(item.imagen)}" alt="${escapeHtml(item.titulo)}" loading="lazy" onerror="this.parentElement.classList.add('img-fallback')">
           <div class="media-fallback" aria-hidden="true">
             <span class="media-fallback-title">${escapeHtml(badge)}</span>
@@ -151,7 +151,7 @@
           <p class="gallery-desc">${escapeHtml(item.descripcion)}</p>
           ${hasDrive ? `
             <div class="gallery-footer">
-              <a class="gallery-link" href="${escapeHtml(item.driveUrl)}" target="_blank" rel="noopener noreferrer">
+              <a class="gallery-link" data-album-link-index="${index}" href="${escapeHtml(item.driveUrl)}" target="_blank" rel="noopener noreferrer">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
                 Álbum ${getAlbumPlatformLabel(item.driveUrl)}
               </a>
@@ -239,6 +239,27 @@
           currentLightboxItems = filtered;
           openLightbox(idx);
         }
+      });
+    });
+
+    container.querySelectorAll("[data-album-link-index]").forEach((link) => {
+      link.addEventListener("click", (event) => {
+        const idx = Number(link.getAttribute("data-album-link-index"));
+        const item = filtered[idx];
+        if (!item || !item.password) return;
+
+        window._unlockedAlbums = window._unlockedAlbums || new Set();
+        if (window._unlockedAlbums.has(item.titulo)) return;
+
+        event.preventDefault();
+        const entered = window.prompt(`Introduce la contraseña para abrir "${item.titulo}":`);
+        if (entered === null) return;
+        if (entered.trim() !== item.password) {
+          window.alert("Contraseña incorrecta.");
+          return;
+        }
+        window._unlockedAlbums.add(item.titulo);
+        window.open(link.href, "_blank", "noopener,noreferrer");
       });
     });
   }
