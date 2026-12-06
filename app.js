@@ -214,6 +214,20 @@
       trigger.addEventListener("click", () => {
         const idx = Number(trigger.getAttribute("data-lightbox-index"));
         const item = filtered[idx];
+
+        if (item && item.password) {
+          window._unlockedAlbums = window._unlockedAlbums || new Set();
+          if (!window._unlockedAlbums.has(item.titulo)) {
+            const entered = window.prompt(`Introduce la contraseña para abrir "${item.titulo}":`);
+            if (entered === null) return;
+            if (entered.trim() !== item.password) {
+              window.alert("Contraseña incorrecta.");
+              return;
+            }
+            window._unlockedAlbums.add(item.titulo);
+          }
+        }
+
         const apiKey = data.config && data.config.googleDriveApiKey ? data.config.googleDriveApiKey.trim() : "";
         const folderId = item ? extractDriveFolderId(item.driveUrl) : "";
 
