@@ -954,6 +954,92 @@
     });
   }
 
+  async function renderLatestGallery() {
+    const grid = document.getElementById("latestGalleryGrid");
+    const subtitle = document.getElementById("latestGallerySubtitle");
+    if (!grid || !Array.isArray(galerias) || galerias.length === 0) return;
+
+    const latest = galerias[galerias.length - 1];
+    if (subtitle) {
+      subtitle.textContent = `Selección aleatoria del último álbum: ${latest.titulo}.`;
+    }
+
+    const apiKey = data.config && data.config.googleDriveApiKey ? data.config.googleDriveApiKey.trim() : "";
+    const folderId = extractDriveFolderId(latest.driveUrl);
+
+    let photos = [];
+    try {
+      if (apiKey && folderId) {
+        const files = await fetchDriveFolderImages(folderId, apiKey);
+        photos = files.map((file) => {
+          const fallbackThumb = `https://drive.google.com/thumbnail?id=${file.id}&sz=w600`;
+          return {
+            titulo: file.name.replace(/\.[^.]+$/, ""),
+            modalidad: latest.modalidad,
+            fecha: latest.fecha,
+            competicion: latest.competicion,
+            descripcion: latest.titulo,
+            imagen: `https://drive.google.com/thumbnail?id=${file.id}&sz=w1600`,
+            thumb: file.thumbnailLink || fallbackThumb,
+            fallbackThumb,
+            downloadUrl: `https://drive.google.com/uc?export=download&id=${file.id}`,
+            driveUrl: latest.driveUrl
+          };
+        });
+      } else if (Array.isArray(latest.fotos) && latest.fotos.length > 0) {
+        photos = latest.fotos.map((src, idx) => ({
+          titulo: `${latest.titulo} · ${idx + 1}`,
+          modalidad: latest.modalidad,
+          fecha: latest.fecha,
+          competicion: latest.competicion,
+          descripcion: latest.titulo,
+          imagen: src,
+          thumb: src,
+          fallbackThumb: src,
+          downloadUrl: src,
+          driveUrl: latest.driveUrl
+        }));
+      }
+    } catch (_) {
+      grid.innerHTML = `<p class="album-status">No se pudieron cargar las fotos recientes en este momento.</p>`;
+      return;
+    }
+
+    if (photos.length === 0) {
+      grid.innerHTML = "";
+      return;
+    }
+
+    const shuffled = photos.slice();
+    for (let i = shuffled.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+    }
+    const sample = shuffled.slice(0, Math.min(6, shuffled.length));
+
+    grid.innerHTML = sample.map((photo, i) => `
+      <article class="album-photo-card">
+        <button type="button" class="album-photo-thumb" data-latest-photo-index="${i}" aria-label="Ampliar ${escapeHtml(photo.titulo)}">
+          <img src="${escapeHtml(photo.thumb)}" alt="${escapeHtml(photo.titulo)}" loading="lazy" referrerpolicy="no-referrer" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='${escapeHtml(photo.fallbackThumb)}';}">
+        </button>
+        <div class="album-photo-footer">
+          <span class="album-photo-name" title="${escapeHtml(photo.titulo)}">${escapeHtml(photo.titulo)}</span>
+        </div>
+      </article>
+    `).join("");
+
+    grid.querySelectorAll("[data-latest-photo-index]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const photoIdx = Number(btn.getAttribute("data-latest-photo-index"));
+        requireAlbumPassword(latest, () => {
+          currentLightboxItems = sample;
+          openLightbox(photoIdx);
+        });
+      });
+    });
+  }
+
+    renderLatestGallery();
     renderFaq();
     renderSocials();
     initContactForm();

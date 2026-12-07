@@ -1,0 +1,25 @@
+{
+  "numSlides": 6,
+  "outputDir": "c:\\Users\\aitor\\OneDrive\\Documentos\\GitHub\\ac-sport-media\\Redes\\carrusel_nuevo",
+  "brandLabel": "AC SPORT MEDIA",
+  "handle": "@ac_sportmedia",
+  "heroTitle": "CADA\nSALTO\nCUENTA.",
+  "heroSubtitle": "Coberturas de atletismo\nDesliza la pista  →",
+  "ctaTitle": "¿BUSCAS\nTUS FOTOS?",
+  "ctaSubtitle": "Galerías completas\nen nuestra web.\nLink en la bio.",
+  "slideTags": [
+    "CTO. ESPAÑA SUB-18 · CASTELLÓN",
+    "ANDALUCÍA SUB-23 · SHORT TRACK",
+    "ANDALUCÍA SUB-18 · ANTEQUERA",
+    "SUBIDA AL CASTILLO DE ALMODÓVAR",
+    "CTO. ANDALUCÍA SUB-18 · NERJA"
+  ],
+  "photos": [
+    { "path": "c:\\Users\\aitor\\OneDrive\\Documentos\\GitHub\\ac-sport-media\\Redes\\04_esp-sub18-cas_dsc_0046.jpg", "x": 540,  "y": 380, "w": 1140, "h": 760,  "rotate": 0 },
+    { "path": "c:\\Users\\aitor\\OneDrive\\Documentos\\GitHub\\ac-sport-media\\Redes\\03_esp-sub18-cas_dsc_0031.jpg", "x": 1740, "y": 165, "w": 680,  "h": 1020, "rotate": 0 },
+    { "path": "c:\\Users\\aitor\\OneDrive\\Documentos\\GitHub\\ac-sport-media\\Redes\\02_and-sub23-st_DSC_0040.jpg",  "x": 2490, "y": 165, "w": 680,  "h": 1020, "rotate": 270 },
+    { "path": "c:\\Users\\aitor\\OneDrive\\Documentos\\GitHub\\ac-sport-media\\Redes\\06_subida-almodovar_DSC_0043.jpg", "x": 3120, "y": 310, "w": 1110, "h": 740, "rotate": 0 },
+    { "path": "c:\\Users\\aitor\\OneDrive\\Documentos\\GitHub\\ac-sport-media\\Redes\\05_and-sub18-st_dsc_0020.jpg",  "x": 4170, "y": 165, "w": 680,  "h": 1020, "rotate": 0 },
+    { "path": "c:\\Users\\aitor\\OneDrive\\Documentos\\GitHub\\ac-sport-media\\Redes\\01_sub18-nerja_dsc_0041.jpg",    "x": 4920, "y": 335, "w": 1020, "h": 680,  "rotate": 0 }
+  ]
+}
