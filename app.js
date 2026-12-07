@@ -523,8 +523,8 @@
         fecha: item.fecha,
         competicion: item.competicion,
         descripcion: item.titulo,
-        imagen: `https://lh3.googleusercontent.com/d/${file.id}=w1600`,
-        thumb: `https://lh3.googleusercontent.com/d/${file.id}=w500`,
+        imagen: `https://drive.google.com/thumbnail?id=${file.id}&sz=w1600`,
+        thumb: `https://drive.google.com/thumbnail?id=${file.id}&sz=w600`,
         downloadUrl: `https://drive.google.com/uc?export=download&id=${file.id}`,
         driveUrl: item.driveUrl
       }));
@@ -534,7 +534,7 @@
           ${albumItems.map((photo, i) => `
             <article class="album-photo-card">
               <button type="button" class="album-photo-thumb" data-album-photo-index="${i}" aria-label="Ampliar ${escapeHtml(photo.titulo)}">
-                <img src="${escapeHtml(photo.thumb)}" alt="${escapeHtml(photo.titulo)}" loading="lazy">
+                <img src="${escapeHtml(photo.thumb)}" alt="${escapeHtml(photo.titulo)}" loading="lazy" referrerpolicy="no-referrer">
               </button>
               <div class="album-photo-footer">
                 <span class="album-photo-name" title="${escapeHtml(photo.titulo)}">${escapeHtml(photo.titulo)}</span>
