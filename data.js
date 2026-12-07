@@ -583,6 +583,7 @@ window.AC_DATA = {
     {
       id: "subida-almodovar-2026",
       titulo: "Subida Al Castillo De Almodóvar 2026",
+      password: "ALM-CAST-26",
       modalidad: "campeonato",
       competicion: "Subida Al Castillo De Almodóvar 2026",
       fecha: "Almodóvar del Río",
