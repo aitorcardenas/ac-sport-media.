@@ -547,8 +547,8 @@ window.AC_DATA = {
       competicion: "Campeonato Español Atletismo Sub18 Castellón",
       fecha: "Castellón",
       imagen: "assets/espana-sub18-castellon.jpg",
-      descripcion: "Cobertura del Campeonato de España Sub-18 en Castellón. Accede al álbum completo en Flickr.",
-      driveUrl: "https://flic.kr/s/aHBqjCYpmD"
+      descripcion: "Cobertura del Campeonato de España Sub-18 en Castellón. Accede al álbum completo en Google Drive.",
+      driveUrl: "https://drive.google.com/drive/folders/1NWHjlBq1Nfrj8udknmfQNYGyLs_GF6YS?usp=sharing"
     },
     {
       id: "and-sub18-st",
