@@ -517,17 +517,25 @@
         return;
       }
 
-      const albumItems = files.map((file) => ({
-        titulo: file.name.replace(/\.[^.]+$/, ""),
-        modalidad: item.modalidad,
-        fecha: item.fecha,
-        competicion: item.competicion,
-        descripcion: item.titulo,
-        imagen: `https://drive.google.com/thumbnail?id=${file.id}&sz=w1600`,
-        thumb: `https://drive.google.com/thumbnail?id=${file.id}&sz=w600`,
-        downloadUrl: `https://drive.google.com/uc?export=download&id=${file.id}`,
-        driveUrl: item.driveUrl
-      }));
+      const albumItems = files.map((file) => {
+        const thumbUrl = file.thumbnailLink
+          ? file.thumbnailLink.replace(/=s\d+$/, "=s600")
+          : `https://drive.google.com/thumbnail?id=${file.id}&sz=w600`;
+        const fullUrl = file.thumbnailLink
+          ? file.thumbnailLink.replace(/=s\d+$/, "=s1600")
+          : `https://drive.google.com/thumbnail?id=${file.id}&sz=w1600`;
+        return {
+          titulo: file.name.replace(/\.[^.]+$/, ""),
+          modalidad: item.modalidad,
+          fecha: item.fecha,
+          competicion: item.competicion,
+          descripcion: item.titulo,
+          imagen: fullUrl,
+          thumb: thumbUrl,
+          downloadUrl: `https://drive.google.com/uc?export=download&id=${file.id}`,
+          driveUrl: item.driveUrl
+        };
+      });
 
       body.innerHTML = `
         <div class="album-photo-grid">
