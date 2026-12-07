@@ -860,9 +860,96 @@
     initAlbumModal();
     initLightbox();
     renderCoverages();
+  function initPasswordRequestForm() {
+    const form = document.getElementById("passwordRequestForm");
+    const select = document.getElementById("passwordAlbumSelect");
+    const nameInput = document.getElementById("passwordRequesterName");
+    const contactInput = document.getElementById("passwordRequesterContact");
+    const notesInput = document.getElementById("passwordRequesterNotes");
+    const feedback = document.getElementById("passwordRequestFeedback");
+    const submitBtn = document.getElementById("passwordRequestSubmitBtn");
+
+    if (!form || !select) return;
+
+    const protectedAlbums = galerias.filter((item) => item && item.password);
+    protectedAlbums.forEach((item) => {
+      const option = document.createElement("option");
+      option.value = item.titulo;
+      option.textContent = item.competicion && item.competicion !== item.titulo
+        ? `${item.titulo} (${item.competicion})`
+        : item.titulo;
+      select.appendChild(option);
+    });
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (feedback) {
+        feedback.textContent = "";
+        feedback.className = "form-feedback";
+      }
+
+      const album = select.value.trim();
+      const nombre = nameInput ? nameInput.value.trim() : "";
+      const contacto = contactInput ? contactInput.value.trim() : "";
+      const notas = notesInput ? notesInput.value.trim() : "";
+
+      if (!album || !nombre || !contacto) {
+        if (feedback) {
+          feedback.textContent = "Por favor, selecciona un álbum y completa tu nombre y contacto.";
+          feedback.classList.add("is-error");
+        }
+        return;
+      }
+
+      const endpoint = config.formspreeEndpoint ? config.formspreeEndpoint.trim() : "";
+      if (endpoint) {
+        if (submitBtn) submitBtn.disabled = true;
+        try {
+          const response = await fetch(endpoint, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", Accept: "application/json" },
+            body: JSON.stringify({
+              tipo: "Solicitud de contraseña",
+              album,
+              nombre,
+              contacto,
+              notas
+            })
+          });
+          if (!response.ok) throw new Error("Error al enviar");
+          form.reset();
+          if (feedback) {
+            feedback.textContent = "Solicitud enviada. Te enviaremos la contraseña lo antes posible.";
+            feedback.classList.add("is-success");
+          }
+        } catch (_) {
+          if (feedback) {
+            feedback.textContent = "No se pudo enviar la solicitud. Inténtalo de nuevo o escríbenos por Instagram.";
+            feedback.classList.add("is-error");
+          }
+        } finally {
+          if (submitBtn) submitBtn.disabled = false;
+        }
+        return;
+      }
+
+      const targetEmail = (config.email && config.email.trim()) || "aitorcardenasrojano@gmail.com";
+      const subject = encodeURIComponent(`Solicitud de contraseña: ${album}`);
+      const body = encodeURIComponent(
+        `Hola,\n\nSolicito la contraseña para el álbum: ${album}\nNombre: ${nombre}\nContacto: ${contacto}\nNotas: ${notas || "Ninguna"}\n`
+      );
+      window.location.href = `mailto:${targetEmail}?subject=${subject}&body=${body}`;
+      if (feedback) {
+        feedback.textContent = "Se ha abierto tu cliente de correo para enviar la solicitud.";
+        feedback.classList.add("is-success");
+      }
+    });
+  }
+
     renderFaq();
     renderSocials();
     initContactForm();
+    initPasswordRequestForm();
   }
 
   if (document.readyState === "loading") {
