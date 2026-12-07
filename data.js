@@ -579,6 +579,16 @@ window.AC_DATA = {
         "assets/sub 18 individual 2026/DSC_0273.JPG",
         "assets/sub 18 individual 2026/DSC_0274.JPG"
       ]
+    },
+    {
+      id: "subida-almodovar-2026",
+      titulo: "Subida Al Castillo De Almodóvar 2026",
+      modalidad: "campeonato",
+      competicion: "Subida Al Castillo De Almodóvar 2026",
+      fecha: "Almodóvar del Río",
+      imagen: "assets/subida-castillo-almodovar-2026.jpg",
+      descripcion: "Galería completa de la Subida al Castillo de Almodóvar 2026. Accede al álbum de Google Drive para ver y descargar tus fotos.",
+      driveUrl: "https://drive.google.com/drive/folders/1R3x_EeU6ggs1rM0Lqv5nzCW1MW82x512?usp=sharing"
     }
   ],
 
