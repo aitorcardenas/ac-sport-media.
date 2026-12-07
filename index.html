@@ -106,6 +106,54 @@
       </div>
     </section>
 
+    <!-- ==================== SOLICITAR CONTRASEÑA ==================== -->
+    <section class="section section--textured" id="solicitar-clave">
+      <div class="container">
+        <header class="section-header">
+          <span class="section-kicker">Acceso privado</span>
+          <h2 class="section-title">Solicitar Contraseña de Álbum</h2>
+          <p class="section-desc">Algunos álbumes están protegidos con contraseña. Selecciona el álbum que necesitas y te enviaremos la clave de acceso.</p>
+        </header>
+
+        <div class="contact-card" style="max-width: 720px; margin: 0 auto;">
+          <form class="contact-form" id="passwordRequestForm" novalidate>
+            <div class="form-grid">
+              <div class="form-field form-field--full">
+                <label for="passwordAlbumSelect">Álbum protegido *</label>
+                <select id="passwordAlbumSelect" name="album" required>
+                  <option value="">Selecciona un álbum...</option>
+                </select>
+              </div>
+
+              <div class="form-field">
+                <label for="passwordRequesterName">Nombre y apellidos *</label>
+                <input type="text" id="passwordRequesterName" name="nombre" placeholder="Ej. Lucía García" required>
+              </div>
+
+              <div class="form-field">
+                <label for="passwordRequesterContact">Correo o Instagram *</label>
+                <input type="text" id="passwordRequesterContact" name="contacto" placeholder="Ej. @lucia.atletismo o tu@correo.com" required>
+              </div>
+
+              <div class="form-field form-field--full">
+                <label for="passwordRequesterNotes">Dorsal / Club / Prueba (opcional)</label>
+                <input type="text" id="passwordRequesterNotes" name="notas" placeholder="Ej. Dorsal 412 · 200 m lisos">
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary" id="passwordRequestSubmitBtn">
+                Solicitar contraseña
+                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              </button>
+            </div>
+
+            <p id="passwordRequestFeedback" class="form-feedback" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
     <!-- ==================== PRÓXIMAS COBERTURAS ==================== -->
     <section class="section" id="coberturas">
       <div class="container">
@@ -259,54 +307,6 @@
               <p id="formFeedback" class="form-feedback" role="status" aria-live="polite"></p>
             </form>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== SOLICITAR CONTRASEÑA ==================== -->
-    <section class="section section--textured" id="solicitar-clave">
-      <div class="container">
-        <header class="section-header">
-          <span class="section-kicker">Acceso privado</span>
-          <h2 class="section-title">Solicitar Contraseña de Álbum</h2>
-          <p class="section-desc">Algunos álbumes están protegidos con contraseña. Selecciona el álbum que necesitas y te enviaremos la clave de acceso.</p>
-        </header>
-
-        <div class="contact-card" style="max-width: 720px; margin: 0 auto;">
-          <form class="contact-form" id="passwordRequestForm" novalidate>
-            <div class="form-grid">
-              <div class="form-field form-field--full">
-                <label for="passwordAlbumSelect">Álbum protegido *</label>
-                <select id="passwordAlbumSelect" name="album" required>
-                  <option value="">Selecciona un álbum...</option>
-                </select>
-              </div>
-
-              <div class="form-field">
-                <label for="passwordRequesterName">Nombre y apellidos *</label>
-                <input type="text" id="passwordRequesterName" name="nombre" placeholder="Ej. Lucía García" required>
-              </div>
-
-              <div class="form-field">
-                <label for="passwordRequesterContact">Correo o Instagram *</label>
-                <input type="text" id="passwordRequesterContact" name="contacto" placeholder="Ej. @lucia.atletismo o tu@correo.com" required>
-              </div>
-
-              <div class="form-field form-field--full">
-                <label for="passwordRequesterNotes">Dorsal / Club / Prueba (opcional)</label>
-                <input type="text" id="passwordRequesterNotes" name="notas" placeholder="Ej. Dorsal 412 · 200 m lisos">
-              </div>
-            </div>
-
-            <div class="form-actions">
-              <button type="submit" class="btn btn-primary" id="passwordRequestSubmitBtn">
-                Solicitar contraseña
-                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-              </button>
-            </div>
-
-            <p id="passwordRequestFeedback" class="form-feedback" role="status" aria-live="polite"></p>
-          </form>
         </div>
       </div>
     </section>
