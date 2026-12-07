@@ -1016,7 +1016,7 @@
       const j = Math.floor(Math.random() * (i + 1));
       [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
     }
-    const sample = shuffled.slice(0, Math.min(6, shuffled.length));
+    const sample = shuffled.slice(0, Math.min(5, shuffled.length));
 
     grid.innerHTML = sample.map((photo, i) => `
       <button type="button" class="latest-photo-card" data-latest-photo-index="${i}" aria-label="Ampliar ${escapeHtml(photo.titulo)}">
