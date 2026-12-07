@@ -959,9 +959,9 @@
     const subtitle = document.getElementById("latestGallerySubtitle");
     if (!grid || !Array.isArray(galerias) || galerias.length === 0) return;
 
-    const latest = galerias[galerias.length - 1];
+    const latest = galerias.find((item) => item.id === "esp-sub18-cas") || galerias[galerias.length - 1];
     if (subtitle) {
-      subtitle.textContent = `Selección aleatoria del último álbum: ${latest.titulo}.`;
+      subtitle.textContent = `Selección aleatoria: ${latest.titulo}.`;
     }
 
     const apiKey = data.config && data.config.googleDriveApiKey ? data.config.googleDriveApiKey.trim() : "";
@@ -972,7 +972,8 @@
       if (apiKey && folderId) {
         const files = await fetchDriveFolderImages(folderId, apiKey);
         photos = files.map((file) => {
-          const fallbackThumb = `https://drive.google.com/thumbnail?id=${file.id}&sz=w600`;
+          const largeThumb = `https://drive.google.com/thumbnail?id=${file.id}&sz=w1200`;
+          const fallbackThumb = file.thumbnailLink || `https://drive.google.com/thumbnail?id=${file.id}&sz=w600`;
           return {
             titulo: file.name.replace(/\.[^.]+$/, ""),
             modalidad: latest.modalidad,
@@ -980,7 +981,7 @@
             competicion: latest.competicion,
             descripcion: latest.titulo,
             imagen: `https://drive.google.com/thumbnail?id=${file.id}&sz=w1600`,
-            thumb: file.thumbnailLink || fallbackThumb,
+            thumb: largeThumb,
             fallbackThumb,
             downloadUrl: `https://drive.google.com/uc?export=download&id=${file.id}`,
             driveUrl: latest.driveUrl
@@ -1018,14 +1019,9 @@
     const sample = shuffled.slice(0, Math.min(6, shuffled.length));
 
     grid.innerHTML = sample.map((photo, i) => `
-      <article class="album-photo-card">
-        <button type="button" class="album-photo-thumb" data-latest-photo-index="${i}" aria-label="Ampliar ${escapeHtml(photo.titulo)}">
-          <img src="${escapeHtml(photo.thumb)}" alt="${escapeHtml(photo.titulo)}" loading="lazy" referrerpolicy="no-referrer" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='${escapeHtml(photo.fallbackThumb)}';}">
-        </button>
-        <div class="album-photo-footer">
-          <span class="album-photo-name" title="${escapeHtml(photo.titulo)}">${escapeHtml(photo.titulo)}</span>
-        </div>
-      </article>
+      <button type="button" class="latest-photo-card" data-latest-photo-index="${i}" aria-label="Ampliar ${escapeHtml(photo.titulo)}">
+        <img src="${escapeHtml(photo.thumb)}" alt="${escapeHtml(photo.titulo)}" loading="lazy" referrerpolicy="no-referrer" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='${escapeHtml(photo.fallbackThumb)}';}">
+      </button>
     `).join("");
 
     grid.querySelectorAll("[data-latest-photo-index]").forEach((btn) => {
