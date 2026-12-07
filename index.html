@@ -342,6 +342,35 @@
     </button>
   </div>
 
+  <!-- ==================== MODAL DE CONTRASEÑA ==================== -->
+  <div class="password-modal" id="passwordModal" role="dialog" aria-modal="true" aria-labelledby="passwordModalTitle" hidden>
+    <div class="password-modal-backdrop" id="passwordModalBackdrop"></div>
+    <div class="password-modal-panel">
+      <header class="password-modal-header">
+        <div>
+          <span class="password-modal-kicker">Álbum protegido</span>
+          <h2 class="password-modal-title" id="passwordModalTitle">Introduce la contraseña</h2>
+        </div>
+        <button type="button" class="password-modal-close" id="passwordModalClose" aria-label="Cerrar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </header>
+      <form class="password-modal-form" id="passwordModalForm" novalidate>
+        <p class="password-modal-album" id="passwordModalAlbum"></p>
+        <label class="password-modal-label" for="passwordModalInput">Contraseña del álbum</label>
+        <div class="password-modal-input-wrap">
+          <input type="password" id="passwordModalInput" class="password-modal-input" autocomplete="off" placeholder="Escribe la contraseña..." required>
+          <button type="button" class="password-modal-toggle" id="passwordModalToggle" aria-label="Mostrar contraseña">Mostrar</button>
+        </div>
+        <p class="password-modal-error" id="passwordModalError" role="alert" hidden></p>
+        <div class="password-modal-actions">
+          <button type="button" class="btn btn-outline btn-sm" id="passwordModalCancel">Cancelar</button>
+          <button type="submit" class="btn btn-primary btn-sm">Desbloquear</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- Scripts (primero datos, luego lógica) -->
   <script src="data.js?v=3"></script>
   <script src="app.js?v=3"></script>

@@ -210,35 +210,160 @@
       `;
     }
 
+  const UNLOCKED_STORAGE_KEY = "ac_unlocked_albums";
+
+  function getUnlockedAlbums() {
+    window._unlockedAlbums = window._unlockedAlbums || new Set();
+    try {
+      const saved = sessionStorage.getItem(UNLOCKED_STORAGE_KEY);
+      if (saved) {
+        JSON.parse(saved).forEach((key) => window._unlockedAlbums.add(key));
+      }
+    } catch (_) {
+      // Ignore storage errors
+    }
+    return window._unlockedAlbums;
+  }
+
+  function getAlbumLockKey(item) {
+    return item ? (item.id || item.titulo) : "";
+  }
+
+  function isAlbumUnlocked(item) {
+    if (!item || !item.password) return true;
+    const unlocked = getUnlockedAlbums();
+    return unlocked.has(getAlbumLockKey(item)) || unlocked.has(item.titulo);
+  }
+
+  function markAlbumUnlocked(item) {
+    if (!item) return;
+    const unlocked = getUnlockedAlbums();
+    const key = getAlbumLockKey(item);
+    if (key) unlocked.add(key);
+    try {
+      sessionStorage.setItem(UNLOCKED_STORAGE_KEY, JSON.stringify(Array.from(unlocked)));
+    } catch (_) {
+      // Ignore storage errors
+    }
+  }
+
+  let passwordModalState = null;
+
+  function closePasswordModal() {
+    const modal = document.getElementById("passwordModal");
+    if (!modal) return;
+    modal.hidden = true;
+    passwordModalState = null;
+  }
+
+  function initPasswordModal() {
+    const modal = document.getElementById("passwordModal");
+    const backdrop = document.getElementById("passwordModalBackdrop");
+    const closeBtn = document.getElementById("passwordModalClose");
+    const cancelBtn = document.getElementById("passwordModalCancel");
+    const form = document.getElementById("passwordModalForm");
+    const input = document.getElementById("passwordModalInput");
+    const toggleBtn = document.getElementById("passwordModalToggle");
+    const errorEl = document.getElementById("passwordModalError");
+
+    if (!modal || !form || !input) return;
+
+    const handleClose = () => closePasswordModal();
+    if (backdrop) backdrop.addEventListener("click", handleClose);
+    if (closeBtn) closeBtn.addEventListener("click", handleClose);
+    if (cancelBtn) cancelBtn.addEventListener("click", handleClose);
+
+    if (toggleBtn) {
+      toggleBtn.addEventListener("click", () => {
+        const isPassword = input.type === "password";
+        input.type = isPassword ? "text" : "password";
+        toggleBtn.textContent = isPassword ? "Ocultar" : "Mostrar";
+      });
+    }
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (!passwordModalState) return;
+      const entered = input.value.trim();
+      if (entered !== passwordModalState.item.password) {
+        if (errorEl) {
+          errorEl.textContent = "Contraseña incorrecta.";
+          errorEl.hidden = false;
+        }
+        input.select();
+        return;
+      }
+
+      const { item, onSuccess } = passwordModalState;
+      markAlbumUnlocked(item);
+      closePasswordModal();
+      if (typeof onSuccess === "function") onSuccess();
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && !modal.hidden) {
+        closePasswordModal();
+      }
+    });
+  }
+
+  function requireAlbumPassword(item, onSuccess) {
+    if (isAlbumUnlocked(item)) {
+      onSuccess();
+      return;
+    }
+
+    const modal = document.getElementById("passwordModal");
+    const albumEl = document.getElementById("passwordModalAlbum");
+    const input = document.getElementById("passwordModalInput");
+    const toggleBtn = document.getElementById("passwordModalToggle");
+    const errorEl = document.getElementById("passwordModalError");
+
+    if (!modal || !input) {
+      const entered = window.prompt(`Introduce la contraseña para abrir "${item.titulo}":`);
+      if (entered === null) return;
+      if (entered.trim() !== item.password) {
+        window.alert("Contraseña incorrecta.");
+        return;
+      }
+      markAlbumUnlocked(item);
+      onSuccess();
+      return;
+    }
+
+    passwordModalState = { item, onSuccess };
+    if (albumEl) albumEl.textContent = item.titulo;
+    input.value = "";
+    input.type = "password";
+    if (toggleBtn) toggleBtn.textContent = "Mostrar";
+    if (errorEl) {
+      errorEl.textContent = "";
+      errorEl.hidden = true;
+    }
+    modal.hidden = false;
+    window.setTimeout(() => input.focus(), 10);
+  }
+
+  initPasswordModal();
+
     container.querySelectorAll("[data-lightbox-index]").forEach((trigger) => {
       trigger.addEventListener("click", () => {
         const idx = Number(trigger.getAttribute("data-lightbox-index"));
         const item = filtered[idx];
 
-        if (item && item.password) {
-          window._unlockedAlbums = window._unlockedAlbums || new Set();
-          if (!window._unlockedAlbums.has(item.titulo)) {
-            const entered = window.prompt(`Introduce la contraseña para abrir "${item.titulo}":`);
-            if (entered === null) return;
-            if (entered.trim() !== item.password) {
-              window.alert("Contraseña incorrecta.");
-              return;
-            }
-            window._unlockedAlbums.add(item.titulo);
+        requireAlbumPassword(item, () => {
+          const apiKey = data.config && data.config.googleDriveApiKey ? data.config.googleDriveApiKey.trim() : "";
+          const folderId = item ? extractDriveFolderId(item.driveUrl) : "";
+
+          if (item && Array.isArray(item.fotos) && item.fotos.length > 0) {
+            openLocalAlbumModal(item);
+          } else if (apiKey && folderId) {
+            openDriveAlbumModal(item, folderId, apiKey);
+          } else {
+            currentLightboxItems = filtered;
+            openLightbox(idx);
           }
-        }
-
-        const apiKey = data.config && data.config.googleDriveApiKey ? data.config.googleDriveApiKey.trim() : "";
-        const folderId = item ? extractDriveFolderId(item.driveUrl) : "";
-
-        if (item && Array.isArray(item.fotos) && item.fotos.length > 0) {
-          openLocalAlbumModal(item);
-        } else if (apiKey && folderId) {
-          openDriveAlbumModal(item, folderId, apiKey);
-        } else {
-          currentLightboxItems = filtered;
-          openLightbox(idx);
-        }
+        });
       });
     });
 
@@ -246,20 +371,12 @@
       link.addEventListener("click", (event) => {
         const idx = Number(link.getAttribute("data-album-link-index"));
         const item = filtered[idx];
-        if (!item || !item.password) return;
-
-        window._unlockedAlbums = window._unlockedAlbums || new Set();
-        if (window._unlockedAlbums.has(item.titulo)) return;
+        if (!item || !item.password || isAlbumUnlocked(item)) return;
 
         event.preventDefault();
-        const entered = window.prompt(`Introduce la contraseña para abrir "${item.titulo}":`);
-        if (entered === null) return;
-        if (entered.trim() !== item.password) {
-          window.alert("Contraseña incorrecta.");
-          return;
-        }
-        window._unlockedAlbums.add(item.titulo);
-        window.open(link.href, "_blank", "noopener,noreferrer");
+        requireAlbumPassword(item, () => {
+          window.open(link.href, "_blank", "noopener,noreferrer");
+        });
       });
     });
   }
