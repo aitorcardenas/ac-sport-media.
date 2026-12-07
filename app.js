@@ -355,10 +355,10 @@
           const apiKey = data.config && data.config.googleDriveApiKey ? data.config.googleDriveApiKey.trim() : "";
           const folderId = item ? extractDriveFolderId(item.driveUrl) : "";
 
-          if (item && Array.isArray(item.fotos) && item.fotos.length > 0) {
-            openLocalAlbumModal(item);
-          } else if (apiKey && folderId) {
+          if (apiKey && folderId) {
             openDriveAlbumModal(item, folderId, apiKey);
+          } else if (item && Array.isArray(item.fotos) && item.fotos.length > 0) {
+            openLocalAlbumModal(item);
           } else {
             currentLightboxItems = filtered;
             openLightbox(idx);
@@ -477,14 +477,16 @@
     }
 
     const q = `'${folderId}' in parents and mimeType contains 'image/' and trashed = false`;
-    const endpoint = `https://www.googleapis.com/drive/v3/files?q=${encodeURIComponent(q)}&fields=files(id,name,thumbnailLink)&pageSize=100&orderBy=name&key=${encodeURIComponent(apiKey)}`;
+    const endpoint = `https://www.googleapis.com/drive/v3/files?q=${encodeURIComponent(q)}&fields=files(id,name,thumbnailLink,mimeType)&pageSize=100&orderBy=name&key=${encodeURIComponent(apiKey)}`;
 
     const res = await fetch(endpoint);
     if (!res.ok) {
       throw new Error(`Error al cargar el álbum (${res.status})`);
     }
     const json = await res.json();
-    const files = Array.isArray(json.files) ? json.files : [];
+    const rawFiles = Array.isArray(json.files) ? json.files : [];
+    const webImages = rawFiles.filter((f) => !/\.nef$/i.test(f.name) && f.mimeType !== "image/nef");
+    const files = webImages.length > 0 ? webImages : rawFiles;
     driveAlbumCache.set(folderId, files);
     return files;
   }
@@ -520,9 +522,7 @@
       const albumItems = files.map((file) => {
         const fallbackThumb = `https://drive.google.com/thumbnail?id=${file.id}&sz=w600`;
         const thumbUrl = file.thumbnailLink || fallbackThumb;
-        const fullUrl = file.thumbnailLink
-          ? file.thumbnailLink.replace(/=s\d+$/, "=s1600")
-          : `https://drive.google.com/thumbnail?id=${file.id}&sz=w1600`;
+        const fullUrl = `https://drive.google.com/thumbnail?id=${file.id}&sz=w1600`;
         return {
           titulo: file.name.replace(/\.[^.]+$/, ""),
           modalidad: item.modalidad,
@@ -531,6 +531,7 @@
           descripcion: item.titulo,
           imagen: fullUrl,
           thumb: thumbUrl,
+          fallbackThumb,
           downloadUrl: `https://drive.google.com/uc?export=download&id=${file.id}`,
           driveUrl: item.driveUrl
         };
@@ -541,7 +542,7 @@
           ${albumItems.map((photo, i) => `
             <article class="album-photo-card">
               <button type="button" class="album-photo-thumb" data-album-photo-index="${i}" aria-label="Ampliar ${escapeHtml(photo.titulo)}">
-                <img src="${escapeHtml(photo.thumb)}" alt="${escapeHtml(photo.titulo)}" loading="lazy" referrerpolicy="no-referrer">
+                <img src="${escapeHtml(photo.thumb)}" alt="${escapeHtml(photo.titulo)}" loading="lazy" referrerpolicy="no-referrer" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='${escapeHtml(photo.fallbackThumb)}';}">
               </button>
               <div class="album-photo-footer">
                 <span class="album-photo-name" title="${escapeHtml(photo.titulo)}">${escapeHtml(photo.titulo)}</span>
