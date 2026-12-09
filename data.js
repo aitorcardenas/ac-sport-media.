@@ -76,7 +76,7 @@ window.AC_DATA = {
     {
       id: "sub18-nerja",
       titulo: "Campeonato de Andalucía Individual sub-18 aire libre",
-      password: "AND-S18-AL26",
+      password: "K9mP4xQ7vR",
       modalidad: "campeonato",
       competicion: "Campeonato de Andalucía Individual sub-18 aire libre",
       fecha: "Nerja",
@@ -495,7 +495,7 @@ window.AC_DATA = {
     {
       id: "and-sub23-st",
       titulo: "Campeonato de Andalucía Individual Sub-23 Short Track",
-      password: "AND-S23-ST26",
+      password: "T3wN8bL5yH",
       modalidad: "campeonato",
       competicion: "Campeonato de Andalucía Individual Sub-23 Short Track",
       fecha: "Short Track",
@@ -542,7 +542,7 @@ window.AC_DATA = {
     {
       id: "esp-sub18-cas",
       titulo: "Campeonato Español Atletismo Sub18 Castellón",
-      password: "ESP-S18-CAS26",
+      password: "Z6cV2nM9jD",
       modalidad: "campeonato",
       competicion: "Campeonato Español Atletismo Sub18 Castellón",
       fecha: "Castellón",
@@ -553,7 +553,7 @@ window.AC_DATA = {
     {
       id: "and-sub18-st",
       titulo: "Campeonato de Andalucía Individual Sub-18 Short Track",
-      password: "AND-S18-ST26",
+      password: "F4hJ7pS3kW",
       modalidad: "campeonato",
       competicion: "Campeonato de Andalucía Individual Sub-18 Short Track",
       fecha: "Short Track",
@@ -583,7 +583,7 @@ window.AC_DATA = {
     {
       id: "subida-almodovar-2026",
       titulo: "Subida Al Castillo De Almodóvar 2026",
-      password: "ALM-CAST-26",
+      password: "R8qB5tX2gN",
       modalidad: "campeonato",
       competicion: "Subida Al Castillo De Almodóvar 2026",
       fecha: "Almodóvar del Río",
