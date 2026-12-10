@@ -596,16 +596,7 @@ window.AC_DATA = {
   /* ------------------------------------------------------------------------
      3. PRÓXIMAS COBERTURAS (CALENDARIO)
      ------------------------------------------------------------------------ */
-  coberturas: [
-    {
-      fecha: "Por confirmar",
-      competicion: "Campeonato de Andalucía por equipos absoluto short track",
-      lugar: "Por confirmar",
-      pruebas: ["Short Track", "Equipos Absoluto"],
-      estado: "Por confirmar",
-      imagen: "assets/campeonato-andaluz.jpg"
-    }
-  ],
+  coberturas: [],
 
   /* ------------------------------------------------------------------------
      4. PREGUNTAS FRECUENTES (FAQ)
