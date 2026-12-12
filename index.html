@@ -8,7 +8,22 @@
   <title>AC Sport Media · Fotografía de Atletismo</title>
 
   <!-- Favicon -->
-  <link rel="icon" type="image/png" href="assets/logo.png">
+  <link rel="icon" type="image/png" href="./assets/logo.png">
+
+  <!-- Open Graph / WhatsApp / Redes Sociales -->
+  <meta property="og:title" content="AC Sport Media · Fotografía de Atletismo">
+  <meta property="og:description" content="Fotografía deportiva a pie de pista en competiciones de atletismo. Explora las galerías por disciplina, descarga tus fotos y solicita cobertura para tu próximo campeonato.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:site_name" content="AC Sport Media">
+  <meta property="og:image" content="./assets/banner.jpg">
+  <meta property="og:image:alt" content="AC Sport Media — Fotografía de Atletismo a pie de pista">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AC Sport Media · Fotografía de Atletismo">
+  <meta name="twitter:description" content="Fotografía deportiva a pie de pista en competiciones de atletismo. Explora las galerías por disciplina y solicita tus fotos.">
+  <meta name="twitter:image" content="./assets/banner.jpg">
 
   <!-- Google Fonts: Barlow Condensed (Títulos) & Barlow (Cuerpo) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,7 +31,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;1,700;1,800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 
   <!-- Estilos -->
-  <link rel="stylesheet" href="styles.css?v=2">
+  <link rel="stylesheet" href="./styles.css?v=4">
 </head>
 <body>
   <!-- ==================== HEADER FIJO ==================== -->
@@ -24,7 +39,7 @@
     <div class="container header-inner">
       <a href="#inicio" class="brand" aria-label="AC Sport Media - Ir al inicio">
         <span class="brand-logo-wrap">
-          <img src="assets/logo.png" alt="Logo AC Sport Media" class="brand-logo" onerror="this.parentElement.classList.add('img-fallback')">
+          <img src="./assets/logo.png" alt="Logo AC Sport Media" class="brand-logo" onerror="this.parentElement.classList.add('img-fallback')">
           <span class="brand-logo-fallback" aria-hidden="true">AC</span>
         </span>
         <span class="brand-text">
@@ -43,7 +58,8 @@
         <ul class="nav-list">
           <li><a href="#inicio" class="nav-link">Inicio</a></li>
           <li><a href="#galerias" class="nav-link">Galerías</a></li>
-          <li><a href="#solicitar-clave" class="nav-link">Claves</a></li>
+          <li><a href="#como-funciona" class="nav-link">Cómo funciona</a></li>
+          <li><a href="#contacto" class="nav-link" data-preselect-reason="clave">Claves</a></li>
           <li><a href="#coberturas" class="nav-link">Coberturas</a></li>
           <li><a href="#contacto" class="nav-link nav-link--cta">Contacto</a></li>
         </ul>
@@ -55,7 +71,7 @@
     <!-- ==================== HERO (INICIO) ==================== -->
     <section class="hero" id="inicio">
       <div class="hero-media" aria-hidden="true">
-        <img src="assets/banner.jpg" alt="" class="hero-img" onerror="this.parentElement.classList.add('img-fallback')">
+        <img src="./assets/banner.jpg" alt="" class="hero-img" onerror="this.parentElement.classList.add('img-fallback')">
         <div class="hero-overlay"></div>
         <div class="track-lines" aria-hidden="true"></div>
       </div>
@@ -87,14 +103,20 @@
           <p class="section-desc" id="latestGallerySubtitle">Selección aleatoria del último álbum publicado.</p>
         </header>
 
-        <div id="latestGalleryGrid" class="latest-photo-grid" aria-live="polite"></div>
+        <div id="latestGalleryGrid" class="latest-photo-grid" aria-live="polite">
+          <div class="latest-photo-card latest-photo-card--skeleton" aria-hidden="true"></div>
+          <div class="latest-photo-card latest-photo-card--skeleton" aria-hidden="true"></div>
+          <div class="latest-photo-card latest-photo-card--skeleton" aria-hidden="true"></div>
+          <div class="latest-photo-card latest-photo-card--skeleton" aria-hidden="true"></div>
+          <div class="latest-photo-card latest-photo-card--skeleton" aria-hidden="true"></div>
+        </div>
       </div>
     </section>
 
     <!-- ==================== GALERÍAS ==================== -->
     <section class="section section--textured" id="galerias">
       <div class="section-bg" aria-hidden="true">
-        <img src="assets/fondo.jpg" alt="" loading="lazy" onerror="this.style.display='none'">
+        <img src="./assets/fondo.jpg" alt="" loading="lazy" onerror="this.style.display='none'">
       </div>
 
       <div class="container">
@@ -118,50 +140,48 @@
       </div>
     </section>
 
-    <!-- ==================== SOLICITAR CONTRASEÑA ==================== -->
-    <section class="section section--textured" id="solicitar-clave">
+    <!-- ==================== CÓMO FUNCIONA ==================== -->
+    <section class="section section--surface" id="como-funciona">
       <div class="container">
         <header class="section-header">
-          <span class="section-kicker">Acceso privado</span>
-          <h2 class="section-title">Solicitar Contraseña de Álbum</h2>
-          <p class="section-desc">Algunos álbumes están protegidos con contraseña. Selecciona el álbum que necesitas y te enviaremos la clave de acceso.</p>
+          <span class="section-kicker">Proceso sencillo</span>
+          <h2 class="section-title">Cómo funciona</h2>
+          <p class="section-desc">Encuentra, descarga y comparte tus fotografías de competición en tres pasos.</p>
         </header>
 
-        <div class="contact-card" style="max-width: 720px; margin: 0 auto;">
-          <form class="contact-form" id="passwordRequestForm" novalidate>
-            <div class="form-grid">
-              <div class="form-field form-field--full">
-                <label for="passwordAlbumSelect">Álbum protegido *</label>
-                <select id="passwordAlbumSelect" name="album" required>
-                  <option value="">Selecciona un álbum...</option>
-                </select>
-              </div>
-
-              <div class="form-field">
-                <label for="passwordRequesterName">Nombre y apellidos *</label>
-                <input type="text" id="passwordRequesterName" name="nombre" placeholder="Ej. Lucía García" required>
-              </div>
-
-              <div class="form-field">
-                <label for="passwordRequesterContact">Correo o Instagram *</label>
-                <input type="text" id="passwordRequesterContact" name="contacto" placeholder="Ej. @lucia.atletismo o tu@correo.com" required>
-              </div>
-
-              <div class="form-field form-field--full">
-                <label for="passwordRequesterNotes">Dorsal / Club / Prueba (opcional)</label>
-                <input type="text" id="passwordRequesterNotes" name="notas" placeholder="Ej. Dorsal 412 · 200 m lisos">
-              </div>
+        <div class="steps-grid">
+          <article class="step-card">
+            <div class="step-card-head">
+              <span class="step-badge">Paso 1</span>
+              <span class="step-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              </span>
             </div>
+            <h3 class="step-title">Busca tu competición</h3>
+            <p class="step-text">Explora las galerías públicas o solicita acceso a los álbumes protegidos.</p>
+          </article>
 
-            <div class="form-actions">
-              <button type="submit" class="btn btn-primary" id="passwordRequestSubmitBtn">
-                Solicitar contraseña
-                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-              </button>
+          <article class="step-card">
+            <div class="step-card-head">
+              <span class="step-badge">Paso 2</span>
+              <span class="step-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+              </span>
             </div>
+            <h3 class="step-title">Localiza tus fotos</h3>
+            <p class="step-text">Usa los filtros por disciplina o envíanos tu dorsal y color de camiseta.</p>
+          </article>
 
-            <p id="passwordRequestFeedback" class="form-feedback" role="status" aria-live="polite"></p>
-          </form>
+          <article class="step-card">
+            <div class="step-card-head">
+              <span class="step-badge">Paso 3</span>
+              <span class="step-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              </span>
+            </div>
+            <h3 class="step-title">Descarga y comparte</h3>
+            <p class="step-text">Descarga tus fotos desde Drive respetando siempre la marca de agua al publicarlas en redes.</p>
+          </article>
         </div>
       </div>
     </section>
@@ -175,21 +195,27 @@
           <p class="section-desc">Competiciones confirmadas en las que estaremos a pie de pista. Si compites, avísanos desde el formulario.</p>
         </header>
 
-        <div id="coverageList" class="coverage-grid"></div>
+        <div id="coverageList" class="coverage-grid">
+          <div class="empty-inline-card">
+            <p class="empty-inline-title">¿Compites este fin de semana?</p>
+            <p class="empty-inline-text">Avísanos en el formulario para cubrir tu prueba.</p>
+            <a href="#contacto" class="btn btn-outline btn-sm" data-preselect-reason="cobertura">Avisar de competición</a>
+          </div>
+        </div>
       </div>
     </section>
 
     <!-- ==================== REDES Y SOLICITUD DE FOTOS ==================== -->
     <section class="section section--textured" id="contacto">
       <div class="section-bg" aria-hidden="true">
-        <img src="assets/fondo.jpg" alt="" loading="lazy" onerror="this.style.display='none'">
+        <img src="./assets/fondo.jpg" alt="" loading="lazy" onerror="this.style.display='none'">
       </div>
 
       <div class="container">
         <header class="section-header">
           <span class="section-kicker">Contacto y Redes</span>
           <h2 class="section-title">Pide tus Fotos o Cobertura</h2>
-          <p class="section-desc">Síguenos para ver los avances tras cada jornada o envíanos tus datos para localizar tus fotos más rápido.</p>
+          <p class="section-desc">Síguenos para ver los avances tras cada jornada o envíanos tus datos para localizar tus fotos, pedir clave o contratar cobertura.</p>
         </header>
 
         <div class="contact-layout">
@@ -198,8 +224,13 @@
             <div class="social-panel-head">
               <span class="badge-live"><span class="pulse-dot" aria-hidden="true"></span> Activos cada jornada</span>
               <h3 class="panel-title">Conecta con AC Sport Media</h3>
-              <p class="panel-text">Publicamos resúmenes, avisos de nuevas galerías y mejores momentos en nuestras redes oficiales.</p>
+              <p class="panel-text">Cobertura fotográfica especializada a pie de pista en pruebas de atletismo, campeonatos federados y ruta.</p>
             </div>
+
+            <a href="https://www.instagram.com/ac_sportmedia/" class="btn btn-primary social-instagram-cta" target="_blank" rel="noopener noreferrer">
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+              Seguir en Instagram (@ac_sportmedia)
+            </a>
 
             <div id="socialLinks" class="social-cards"></div>
 
@@ -208,103 +239,117 @@
             </div>
           </aside>
 
-          <!-- Formulario de solicitud -->
+          <!-- Formulario de solicitud unificado -->
           <div class="form-panel">
-            <h3 class="panel-title">Solicitar fotos o cobertura</h3>
-            <p class="panel-text">Completa los datos del atleta y la prueba. Te responderemos con el enlace a tu galería en cuanto esté editada.</p>
+            <h3 class="panel-title">Formulario de contacto</h3>
+            <p class="panel-text">Elige el motivo de tu consulta y completa los datos. Te responderemos lo antes posible.</p>
 
             <form id="photoRequestForm" class="contact-form" method="POST" novalidate>
               <div class="form-grid">
-                <div class="form-field">
-                  <label for="athleteName">Nombre del atleta *</label>
+                <div class="form-field form-field--full">
+                  <label for="contactReason">Motivo de la consulta *</label>
+                  <select id="contactReason" name="motivo" required>
+                    <option value="fotos">Solicitar mis fotos de una competición</option>
+                    <option value="clave">Pedir contraseña de álbum privado</option>
+                    <option value="cobertura">Contratar cobertura para evento o club</option>
+                  </select>
+                </div>
+
+                <div class="form-field form-field--full is-hidden" id="protectedAlbumField">
+                  <label for="protectedAlbumSelect">Álbum protegido *</label>
+                  <select id="protectedAlbumSelect" name="album_protegido" disabled>
+                    <option value="">Selecciona un álbum...</option>
+                  </select>
+                </div>
+
+                <div class="form-field" id="athleteNameField">
+                  <label for="athleteName" id="athleteNameLabel">Nombre del atleta *</label>
                   <input type="text" id="athleteName" name="nombre_atleta" placeholder="Ej. Rebeca Torres" required autocomplete="name">
                 </div>
 
-                <div class="form-field">
-                  <label for="athleteClub">Club *</label>
+                <div class="form-field" id="athleteClubField">
+                  <label for="athleteClub" id="athleteClubLabel">Club *</label>
                   <input type="text" id="athleteClub" name="club" placeholder="Ej. Club Atletismo Trotasierra" required>
                 </div>
 
-                <div class="form-field">
+                <div class="form-field" id="competitionInfoField">
                   <label for="competitionInfo">Competición / Fecha *</label>
                   <input type="text" id="competitionInfo" name="competicion_fecha" placeholder="Ej. Control Federado · 14 Dic" required>
                 </div>
 
-                <div class="form-field">
+                <div class="form-field" id="eventTypeField">
                   <label for="eventType">Prueba *</label>
                   <select id="eventType" name="prueba" required>
                     <option value="">Selecciona una prueba</option>
                     <optgroup label="Velocidad">
-                      <option value="60 m lisos (pista cubierta / Short Track)">60 m lisos (pista cubierta / Short Track)</option>
+                      <option value="60 m lisos">60 m lisos</option>
                       <option value="100 m lisos">100 m lisos</option>
                       <option value="200 m lisos">200 m lisos</option>
                       <option value="400 m lisos">400 m lisos</option>
                     </optgroup>
                     <optgroup label="Vallas y Obstáculos">
-                      <option value="60 m vallas (pista cubierta / Short Track)">60 m vallas (pista cubierta / Short Track)</option>
-                      <option value="100 m vallas (femenino)">100 m vallas (femenino)</option>
-                      <option value="110 m vallas (masculino)">110 m vallas (masculino)</option>
+                      <option value="60 m vallas">60 m vallas</option>
+                      <option value="100 m vallas">100 m vallas</option>
+                      <option value="110 m vallas">110 m vallas</option>
                       <option value="400 m vallas">400 m vallas</option>
-                      <option value="3.000 m obstáculos (2.000 m obstáculos en categorías menores)">3.000 m obstáculos (2.000 m obstáculos en categorías menores)</option>
+                      <option value="3.000 m obstáculos">3.000 m obstáculos</option>
                     </optgroup>
                     <optgroup label="Medio Fondo y Fondo">
-                      <option value="800 m lisos">800 m lisos</option>
-                      <option value="1.500 m lisos">1.500 m lisos</option>
+                      <option value="800 m">800 m</option>
+                      <option value="1.500 m">1.500 m</option>
                       <option value="Milla">Milla</option>
-                      <option value="3.000 m lisos">3.000 m lisos</option>
-                      <option value="5.000 m lisos">5.000 m lisos</option>
-                      <option value="10.000 m lisos">10.000 m lisos</option>
+                      <option value="3.000 m">3.000 m</option>
+                      <option value="5.000 m">5.000 m</option>
+                      <option value="10.000 m">10.000 m</option>
                     </optgroup>
                     <optgroup label="Relevos">
                       <option value="4x100 m">4x100 m</option>
-                      <option value="4x200 m (habitual en pista cubierta y controles)">4x200 m (habitual en pista cubierta y controles)</option>
-                      <option value="4x400 m (masculino, femenino y mixto)">4x400 m (masculino, femenino y mixto)</option>
+                      <option value="4x200 m">4x200 m</option>
+                      <option value="4x400 m">4x400 m</option>
                     </optgroup>
                     <optgroup label="Saltos">
-                      <option value="Salto de longitud">Salto de longitud</option>
+                      <option value="Longitud">Longitud</option>
                       <option value="Triple salto">Triple salto</option>
-                      <option value="Salto de altura">Salto de altura</option>
-                      <option value="Salto con pértiga">Salto con pértiga</option>
+                      <option value="Altura">Altura</option>
+                      <option value="Pértiga">Pértiga</option>
                     </optgroup>
                     <optgroup label="Lanzamientos">
-                      <option value="Lanzamiento de peso">Lanzamiento de peso</option>
-                      <option value="Lanzamiento de disco">Lanzamiento de disco</option>
-                      <option value="Lanzamiento de martillo">Lanzamiento de martillo</option>
-                      <option value="Lanzamiento de jabalina">Lanzamiento de jabalina</option>
+                      <option value="Peso">Peso</option>
+                      <option value="Disco">Disco</option>
+                      <option value="Martillo">Martillo</option>
+                      <option value="Jabalina">Jabalina</option>
                     </optgroup>
-                    <optgroup label="Pruebas Combinadas">
-                      <option value="Pentatlón (pista cubierta femenino)">Pentatlón (pista cubierta femenino)</option>
-                      <option value="Heptatlón (pista cubierta masculino / aire libre femenino)">Heptatlón (pista cubierta masculino / aire libre femenino)</option>
-                      <option value="Decatlón (aire libre masculino)">Decatlón (aire libre masculino)</option>
+                    <optgroup label="Combinadas y Marcha">
+                      <option value="Pentatlón">Pentatlón</option>
+                      <option value="Heptatlón">Heptatlón</option>
+                      <option value="Decatlón">Decatlón</option>
+                      <option value="Marcha en pista">Marcha en pista</option>
+                      <option value="Marcha en ruta">Marcha en ruta</option>
                     </optgroup>
-                    <optgroup label="Marcha Atlética">
-                      <option value="Marcha en pista (3.000 m, 5.000 m y 10.000 m)">Marcha en pista (3.000 m, 5.000 m y 10.000 m)</option>
-                      <option value="Marcha en ruta (10 km, 20 km, 35 km y relevo mixto)">Marcha en ruta (10 km, 20 km, 35 km y relevo mixto)</option>
-                    </optgroup>
-                    <optgroup label="Ruta y Campo a Través">
-                      <option value="Campo a través (Cross)">Campo a través (Cross)</option>
-                      <option value="5 km y 10 km en ruta">5 km y 10 km en ruta</option>
+                    <optgroup label="Ruta y Cross">
+                      <option value="Campo a través">Campo a través</option>
+                      <option value="5K/10K ruta">5K/10K ruta</option>
                       <option value="Media maratón">Media maratón</option>
                       <option value="Maratón">Maratón</option>
-                      <option value="Trail Running / Montaña">Trail Running / Montaña</option>
+                      <option value="Trail">Trail</option>
+                      <option value="Otra prueba">Otra prueba</option>
                     </optgroup>
-                    <option value="Otra">Otra prueba</option>
                   </select>
                 </div>
 
-                <div class="form-field">
+                <div class="form-field" id="eventTimeField">
                   <label for="eventTime">Hora de la prueba *</label>
                   <input type="text" id="eventTime" name="hora_prueba" placeholder="Ej. 10:30" required>
                 </div>
 
-                <div class="form-field form-field--full">
-                  <label for="bibDetails">Número de dorsal y color de camiseta *</label>
+                <div class="form-field form-field--full" id="bibDetailsField">
+                  <label for="bibDetails" id="bibDetailsLabel">Número de dorsal y color de camiseta *</label>
                   <input type="text" id="bibDetails" name="dorsal_equipacion" placeholder="Ej. Dorsal 611 · Camiseta azul y negra, manguitos blancos" required>
                 </div>
 
                 <div class="form-field form-field--full">
-                  <label for="contactChannel">Instagram o correo para enviarte el aviso (opcional)</label>
-                  <input type="text" id="contactChannel" name="contacto" placeholder="Ej. @tu_usuario o tu@correo.com">
+                  <label for="contactChannel">Instagram o correo para enviarte el aviso *</label>
+                  <input type="text" id="contactChannel" name="contacto" placeholder="Ej. @tu_usuario o tu@correo.com" required>
                 </div>
               </div>
 
@@ -313,8 +358,11 @@
                   Enviar solicitud
                   <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
                 </button>
-                <a id="googleFormsBtn" class="btn btn-outline is-hidden" href="#" target="_blank" rel="noopener noreferrer">Abrir en Google Forms</a>
               </div>
+
+              <p class="form-alt-link is-hidden" id="googleFormsWrap">
+                ¿Problemas al enviar? <a id="googleFormsBtn" href="#" target="_blank" rel="noopener noreferrer">Ábrelo directamente en Google Forms</a>
+              </p>
 
               <p id="formFeedback" class="form-feedback" role="status" aria-live="polite"></p>
             </form>
@@ -330,7 +378,7 @@
       <div class="footer-brand">
         <a href="#inicio" class="brand brand--small">
           <span class="brand-logo-wrap">
-            <img src="assets/logo.png" alt="Logo AC Sport Media" class="brand-logo" onerror="this.parentElement.classList.add('img-fallback')">
+            <img src="./assets/logo.png" alt="Logo AC Sport Media" class="brand-logo" onerror="this.parentElement.classList.add('img-fallback')">
             <span class="brand-logo-fallback" aria-hidden="true">AC</span>
           </span>
           <span class="brand-name">AC SPORT MEDIA</span>
@@ -341,6 +389,7 @@
       <nav class="footer-links" aria-label="Enlaces rápidos">
         <a href="#inicio">Inicio</a>
         <a href="#galerias">Galerías</a>
+        <a href="#como-funciona">Cómo funciona</a>
         <a href="#coberturas">Coberturas</a>
         <a href="#contacto">Contacto</a>
       </nav>
@@ -432,7 +481,7 @@
   </div>
 
   <!-- Scripts (primero datos, luego lógica) -->
-  <script src="data.js?v=11"></script>
-  <script src="app.js?v=11"></script>
+  <script src="./data.js?v=12"></script>
+  <script src="./app.js?v=13"></script>
 </body>
 </html>

@@ -106,7 +106,7 @@
     return `
       <article class="empty-state">
         <div class="empty-media">
-          <img src="assets/proximamente.jpg" alt="Próximamente nuevas galerías" loading="lazy" onerror="this.parentElement.classList.add('img-fallback')">
+          <img src="./assets/proximamente.jpg" alt="Próximamente nuevas galerías" loading="lazy" onerror="this.parentElement.classList.add('img-fallback')">
           <div class="media-fallback" aria-hidden="true">
             <span class="media-fallback-title">PRÓXIMAMENTE</span>
             <span class="media-fallback-sub">AC Sport Media</span>
@@ -161,54 +161,6 @@
       </article>
     `;
   }
-
-  function renderGallery() {
-    const container = document.getElementById("galleryContainer");
-    if (!container) return;
-
-    const filtered = activeFilter === "todas" || activeFilter === "competicion"
-      ? galerias
-      : galerias.filter((item) => item.modalidad === activeFilter);
-
-    currentLightboxItems = filtered;
-
-    if (filtered.length === 0) {
-      container.innerHTML = renderEmptyState(activeFilter);
-      return;
-    }
-
-    if (activeFilter === "competicion") {
-      const groups = new Map();
-      filtered.forEach((item, globalIdx) => {
-        const key = item.competicion || "Otras Competiciones";
-        if (!groups.has(key)) {
-          groups.set(key, { fecha: item.fecha || "", entries: [] });
-        }
-        groups.get(key).entries.push({ item, globalIdx });
-      });
-
-      let html = "";
-      groups.forEach((group, compName) => {
-        html += `
-          <div class="competition-group">
-            <div class="competition-group-header">
-              <h3 class="competition-group-title">${escapeHtml(compName)}</h3>
-              <span class="competition-group-date">${escapeHtml(group.fecha)}</span>
-            </div>
-            <div class="gallery-grid">
-              ${group.entries.map(({ item, globalIdx }) => renderGalleryCard(item, globalIdx)).join("")}
-            </div>
-          </div>
-        `;
-      });
-      container.innerHTML = html;
-    } else {
-      container.innerHTML = `
-        <div class="gallery-grid">
-          ${filtered.map((item, idx) => renderGalleryCard(item, idx)).join("")}
-        </div>
-      `;
-    }
 
   const UNLOCKED_STORAGE_KEY = "ac_unlocked_albums";
 
@@ -344,7 +296,53 @@
     window.setTimeout(() => input.focus(), 10);
   }
 
-  initPasswordModal();
+  function renderGallery() {
+    const container = document.getElementById("galleryContainer");
+    if (!container) return;
+
+    const filtered = activeFilter === "todas" || activeFilter === "competicion"
+      ? galerias
+      : galerias.filter((item) => item.modalidad === activeFilter);
+
+    currentLightboxItems = filtered;
+
+    if (filtered.length === 0) {
+      container.innerHTML = renderEmptyState(activeFilter);
+      return;
+    }
+
+    if (activeFilter === "competicion") {
+      const groups = new Map();
+      filtered.forEach((item, globalIdx) => {
+        const key = item.competicion || "Otras Competiciones";
+        if (!groups.has(key)) {
+          groups.set(key, { fecha: item.fecha || "", entries: [] });
+        }
+        groups.get(key).entries.push({ item, globalIdx });
+      });
+
+      let html = "";
+      groups.forEach((group, compName) => {
+        html += `
+          <div class="competition-group">
+            <div class="competition-group-header">
+              <h3 class="competition-group-title">${escapeHtml(compName)}</h3>
+              <span class="competition-group-date">${escapeHtml(group.fecha)}</span>
+            </div>
+            <div class="gallery-grid">
+              ${group.entries.map(({ item, globalIdx }) => renderGalleryCard(item, globalIdx)).join("")}
+            </div>
+          </div>
+        `;
+      });
+      container.innerHTML = html;
+    } else {
+      container.innerHTML = `
+        <div class="gallery-grid">
+          ${filtered.map((item, idx) => renderGalleryCard(item, idx)).join("")}
+        </div>
+      `;
+    }
 
     container.querySelectorAll("[data-lightbox-index]").forEach((trigger) => {
       trigger.addEventListener("click", () => {
@@ -687,7 +685,13 @@
     if (!list) return;
 
     if (coberturas.length === 0) {
-      list.innerHTML = `<p class="section-desc">Próximamente anunciaremos nuevas fechas de cobertura.</p>`;
+      list.innerHTML = `
+        <div class="empty-inline-card">
+          <p class="empty-inline-title">¿Compites este fin de semana?</p>
+          <p class="empty-inline-text">Avísanos en el formulario para cubrir tu prueba.</p>
+          <a href="#contacto" class="btn btn-outline btn-sm" data-preselect-reason="cobertura">Avisar de competición</a>
+        </div>
+      `;
       return;
     }
 
@@ -770,7 +774,8 @@
     const container = document.getElementById("socialLinks");
     if (!container) return;
 
-    container.innerHTML = redes.map((red) => {
+    const otherChannels = redes.filter((red) => red.tipo !== "instagram");
+    container.innerHTML = otherChannels.map((red) => {
       const isExternal = /^https?:\/\//i.test(red.url);
       return `
         <a href="${escapeHtml(red.url)}"
@@ -794,13 +799,114 @@
     const feedback = document.getElementById("formFeedback");
     const submitBtn = document.getElementById("submitFormBtn");
     const googleFormsBtn = document.getElementById("googleFormsBtn");
+    const googleFormsWrap = document.getElementById("googleFormsWrap");
+    const reasonSelect = document.getElementById("contactReason");
+
+    const protectedAlbumField = document.getElementById("protectedAlbumField");
+    const protectedAlbumSelect = document.getElementById("protectedAlbumSelect");
+    const athleteNameField = document.getElementById("athleteNameField");
+    const athleteNameLabel = document.getElementById("athleteNameLabel");
+    const athleteClubField = document.getElementById("athleteClubField");
+    const athleteClubLabel = document.getElementById("athleteClubLabel");
+    const competitionInfoField = document.getElementById("competitionInfoField");
+    const eventTypeField = document.getElementById("eventTypeField");
+    const eventTimeField = document.getElementById("eventTimeField");
+    const bibDetailsField = document.getElementById("bibDetailsField");
+    const bibDetailsLabel = document.getElementById("bibDetailsLabel");
 
     if (googleFormsBtn && config.googleFormsUrl && config.googleFormsUrl.trim()) {
-      googleFormsBtn.href = config.googleFormsUrl;
-      googleFormsBtn.classList.remove("is-hidden");
+      googleFormsBtn.href = config.googleFormsUrl.trim();
+      if (googleFormsWrap) {
+        googleFormsWrap.classList.remove("is-hidden");
+      } else {
+        googleFormsBtn.classList.remove("is-hidden");
+      }
     }
 
     if (!form) return;
+
+    if (protectedAlbumSelect) {
+      const protectedAlbums = galerias.filter((item) => item && item.password);
+      protectedAlbums.forEach((item) => {
+        const option = document.createElement("option");
+        option.value = item.titulo;
+        option.textContent = item.competicion && item.competicion !== item.titulo
+          ? `${item.titulo} (${item.competicion})`
+          : item.titulo;
+        protectedAlbumSelect.appendChild(option);
+      });
+    }
+
+    const toggleField = (fieldEl, visible, isRequired) => {
+      if (!fieldEl) return;
+      fieldEl.classList.toggle("is-hidden", !visible);
+      const control = fieldEl.querySelector("input, select, textarea");
+      if (control) {
+        control.disabled = !visible;
+        control.required = Boolean(visible && isRequired);
+      }
+    };
+
+    const applyReasonMode = (reason) => {
+      if (reason === "clave") {
+        toggleField(protectedAlbumField, true, true);
+        toggleField(athleteNameField, true, true);
+        if (athleteNameLabel) athleteNameLabel.textContent = "Nombre y apellidos *";
+        toggleField(athleteClubField, false, false);
+        toggleField(competitionInfoField, false, false);
+        toggleField(eventTypeField, false, false);
+        toggleField(eventTimeField, false, false);
+        toggleField(bibDetailsField, true, false);
+        if (bibDetailsLabel) bibDetailsLabel.textContent = "Dorsal / Club / Prueba (opcional)";
+      } else if (reason === "cobertura") {
+        toggleField(protectedAlbumField, false, false);
+        toggleField(athleteNameField, true, true);
+        if (athleteNameLabel) athleteNameLabel.textContent = "Nombre o responsable *";
+        toggleField(athleteClubField, true, true);
+        if (athleteClubLabel) athleteClubLabel.textContent = "Club u organización *";
+        toggleField(competitionInfoField, true, true);
+        toggleField(eventTypeField, false, false);
+        toggleField(eventTimeField, false, false);
+        toggleField(bibDetailsField, true, false);
+        if (bibDetailsLabel) bibDetailsLabel.textContent = "Detalles del evento o pruebas a cubrir (opcional)";
+      } else {
+        toggleField(protectedAlbumField, false, false);
+        toggleField(athleteNameField, true, true);
+        if (athleteNameLabel) athleteNameLabel.textContent = "Nombre del atleta *";
+        toggleField(athleteClubField, true, true);
+        if (athleteClubLabel) athleteClubLabel.textContent = "Club *";
+        toggleField(competitionInfoField, true, true);
+        toggleField(eventTypeField, true, true);
+        toggleField(eventTimeField, true, true);
+        toggleField(bibDetailsField, true, true);
+        if (bibDetailsLabel) bibDetailsLabel.textContent = "Número de dorsal y color de camiseta *";
+      }
+    };
+
+    if (reasonSelect) {
+      applyReasonMode(reasonSelect.value);
+      reasonSelect.addEventListener("change", () => {
+        applyReasonMode(reasonSelect.value);
+      });
+    }
+
+    document.addEventListener("click", (event) => {
+      const trigger = event.target.closest("[data-preselect-reason]");
+      if (!trigger || !reasonSelect) return;
+      const targetReason = trigger.getAttribute("data-preselect-reason");
+      if (!targetReason) return;
+
+      reasonSelect.value = targetReason;
+      applyReasonMode(targetReason);
+
+      const contactSection = document.getElementById("contacto");
+      if (contactSection) {
+        contactSection.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+      if (targetReason === "clave" && protectedAlbumSelect) {
+        window.setTimeout(() => protectedAlbumSelect.focus({ preventScroll: true }), 450);
+      }
+    });
 
     if (config.formspreeEndpoint && config.formspreeEndpoint.trim()) {
       form.action = config.formspreeEndpoint.trim();
@@ -822,10 +928,17 @@
       const customEndpoint = (config.formspreeEndpoint || "").trim();
       const targetEmail = (config.contactEmail || "aitorsportmedia@gmail.com").trim();
       const endpoint = customEndpoint || `https://formsubmit.co/ajax/${encodeURIComponent(targetEmail)}`;
+      const currentReason = reasonSelect ? reasonSelect.value : "fotos";
+
+      const subjectByReason = {
+        fotos: "Nueva solicitud de fotos - AC Sport Media",
+        clave: "Solicitud de contraseña de álbum - AC Sport Media",
+        cobertura: "Solicitud de cobertura de evento - AC Sport Media"
+      };
 
       const formData = new FormData(form);
       if (!customEndpoint) {
-        formData.append("_subject", "Nueva solicitud de fotos - AC Sport Media");
+        formData.append("_subject", subjectByReason[currentReason] || subjectByReason.fotos);
         formData.append("_template", "table");
       }
 
@@ -843,8 +956,14 @@
         const result = await response.json().catch(() => ({}));
         if (response.ok && result.success !== "false") {
           form.reset();
+          if (reasonSelect) {
+            reasonSelect.value = "fotos";
+            applyReasonMode("fotos");
+          }
           feedback.className = "form-feedback is-success";
-          feedback.textContent = "¡Solicitud enviada! Te avisaremos en cuanto publiquemos tus fotos.";
+          feedback.textContent = currentReason === "clave"
+            ? "¡Solicitud enviada! Te enviaremos la contraseña del álbum lo antes posible."
+            : "¡Solicitud enviada! Te avisaremos lo antes posible.";
         } else {
           throw new Error("Error en el envío");
         }
@@ -857,107 +976,26 @@
     });
   }
 
-  /* -------------------- INICIALIZACIÓN -------------------- */
-  function init() {
-    const yearEl = document.getElementById("currentYear");
-    if (yearEl) yearEl.textContent = String(new Date().getFullYear());
-
-    initNavigation();
-    initModalityCards();
-    initFilters();
-    initAlbumModal();
-    initLightbox();
-    renderCoverages();
-  function initPasswordRequestForm() {
-    const form = document.getElementById("passwordRequestForm");
-    const select = document.getElementById("passwordAlbumSelect");
-    const nameInput = document.getElementById("passwordRequesterName");
-    const contactInput = document.getElementById("passwordRequesterContact");
-    const notesInput = document.getElementById("passwordRequesterNotes");
-    const feedback = document.getElementById("passwordRequestFeedback");
-    const submitBtn = document.getElementById("passwordRequestSubmitBtn");
-
-    if (!form || !select) return;
-
-    const protectedAlbums = galerias.filter((item) => item && item.password);
-    protectedAlbums.forEach((item) => {
-      const option = document.createElement("option");
-      option.value = item.titulo;
-      option.textContent = item.competicion && item.competicion !== item.titulo
-        ? `${item.titulo} (${item.competicion})`
-        : item.titulo;
-      select.appendChild(option);
-    });
-
-    form.addEventListener("submit", async (event) => {
-      event.preventDefault();
-      if (feedback) {
-        feedback.textContent = "";
-        feedback.className = "form-feedback";
-      }
-
-      const album = select.value.trim();
-      const nombre = nameInput ? nameInput.value.trim() : "";
-      const contacto = contactInput ? contactInput.value.trim() : "";
-      const notas = notesInput ? notesInput.value.trim() : "";
-
-      if (!album || !nombre || !contacto) {
-        if (feedback) {
-          feedback.textContent = "Por favor, selecciona un álbum y completa tu nombre y contacto.";
-          feedback.classList.add("is-error");
-        }
-        return;
-      }
-
-      const endpoint = config.formspreeEndpoint ? config.formspreeEndpoint.trim() : "";
-      if (endpoint) {
-        if (submitBtn) submitBtn.disabled = true;
-        try {
-          const response = await fetch(endpoint, {
-            method: "POST",
-            headers: { "Content-Type": "application/json", Accept: "application/json" },
-            body: JSON.stringify({
-              tipo: "Solicitud de contraseña",
-              album,
-              nombre,
-              contacto,
-              notas
-            })
-          });
-          if (!response.ok) throw new Error("Error al enviar");
-          form.reset();
-          if (feedback) {
-            feedback.textContent = "Solicitud enviada. Te enviaremos la contraseña lo antes posible.";
-            feedback.classList.add("is-success");
-          }
-        } catch (_) {
-          if (feedback) {
-            feedback.textContent = "No se pudo enviar la solicitud. Inténtalo de nuevo o escríbenos por Instagram.";
-            feedback.classList.add("is-error");
-          }
-        } finally {
-          if (submitBtn) submitBtn.disabled = false;
-        }
-        return;
-      }
-
-      const targetEmail = (config.email && config.email.trim()) || "aitorcardenasrojano@gmail.com";
-      const subject = encodeURIComponent(`Solicitud de contraseña: ${album}`);
-      const body = encodeURIComponent(
-        `Hola,\n\nSolicito la contraseña para el álbum: ${album}\nNombre: ${nombre}\nContacto: ${contacto}\nNotas: ${notas || "Ninguna"}\n`
-      );
-      window.location.href = `mailto:${targetEmail}?subject=${subject}&body=${body}`;
-      if (feedback) {
-        feedback.textContent = "Se ha abierto tu cliente de correo para enviar la solicitud.";
-        feedback.classList.add("is-success");
-      }
-    });
+  function renderLatestFallback(grid, message) {
+    grid.classList.add("latest-photo-grid--empty");
+    grid.innerHTML = `
+      <div class="empty-inline-card">
+        <p class="empty-inline-title">Últimas galerías en preparación</p>
+        <p class="empty-inline-text">${escapeHtml(message)}</p>
+        <a href="#galerias" class="btn btn-outline btn-sm">Explorar galerías</a>
+      </div>
+    `;
   }
 
   async function renderLatestGallery() {
     const grid = document.getElementById("latestGalleryGrid");
     const subtitle = document.getElementById("latestGallerySubtitle");
-    if (!grid || !Array.isArray(galerias) || galerias.length === 0) return;
+    if (!grid) return;
+
+    if (!Array.isArray(galerias) || galerias.length === 0) {
+      renderLatestFallback(grid, "Estamos preparando las próximas galerías. Vuelve pronto o síguenos en Instagram para ver los avances.");
+      return;
+    }
 
     const latest = galerias.find((item) => item.id === "esp-sub18-cas") || galerias[galerias.length - 1];
     if (subtitle) {
@@ -1002,19 +1040,44 @@
         }));
       }
     } catch (_) {
-      grid.innerHTML = `<p class="album-status">No se pudieron cargar las fotos recientes en este momento.</p>`;
-      return;
+      // Fallback: use local gallery cover images so the 5-photo bento grid stays visible
+      photos = [];
     }
 
+    let usingCoverFallback = false;
     if (photos.length === 0) {
-      grid.innerHTML = "";
-      return;
+      const coverItems = galerias.filter((item) => item && item.imagen);
+      if (coverItems.length === 0) {
+        renderLatestFallback(grid, "Todavía no hay fotos destacadas en este álbum. Explora el resto de competiciones publicadas.");
+        return;
+      }
+      usingCoverFallback = true;
+      photos = coverItems.map((item) => ({
+        titulo: item.titulo,
+        modalidad: item.modalidad,
+        fecha: item.fecha,
+        competicion: item.competicion,
+        descripcion: item.descripcion || item.titulo,
+        imagen: item.imagen,
+        thumb: item.imagen,
+        fallbackThumb: item.imagen,
+        downloadUrl: item.imagen,
+        driveUrl: item.driveUrl,
+        albumRef: item
+      }));
+      if (subtitle) {
+        subtitle.textContent = "Selección destacada de las últimas competiciones publicadas.";
+      }
     }
+
+    grid.classList.remove("latest-photo-grid--empty");
 
     const shuffled = photos.slice();
-    for (let i = shuffled.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+    if (!usingCoverFallback) {
+      for (let i = shuffled.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+      }
     }
     const sample = shuffled.slice(0, Math.min(5, shuffled.length));
 
@@ -1027,7 +1090,8 @@
     grid.querySelectorAll("[data-latest-photo-index]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const photoIdx = Number(btn.getAttribute("data-latest-photo-index"));
-        requireAlbumPassword(latest, () => {
+        const targetAlbum = usingCoverFallback ? sample[photoIdx].albumRef : latest;
+        requireAlbumPassword(targetAlbum, () => {
           currentLightboxItems = sample;
           openLightbox(photoIdx);
         });
@@ -1035,11 +1099,22 @@
     });
   }
 
+  /* -------------------- INICIALIZACIÓN -------------------- */
+  function init() {
+    const yearEl = document.getElementById("currentYear");
+    if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+    initNavigation();
+    initPasswordModal();
+    initModalityCards();
+    initFilters();
+    initAlbumModal();
+    initLightbox();
+    renderCoverages();
     renderLatestGallery();
     renderFaq();
     renderSocials();
     initContactForm();
-    initPasswordRequestForm();
   }
 
   if (document.readyState === "loading") {
